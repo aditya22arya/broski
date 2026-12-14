@@ -321,11 +321,40 @@
           <option value="holo">Hologram</option>
         </select>
       </div>
-      <div class="setting-row">
-        <span class="setting-label">Timeline avatar</span>
-        <span id="avatar-info" class="setting-value">Auto</span>
+      <div class="avatar-picker" id="avatar-picker">
+        <div class="setting-row">
+          <span class="setting-label">Timeline avatar</span>
+          <span id="avatar-info" class="setting-value">Auto</span>
+        </div>
+        <div class="avatar-spotlight">
+          <div class="avatar-stage">
+            <canvas id="avatar-spotlight-canvas" width="48" height="60" aria-hidden="true"></canvas>
+            <div class="avatar-stage-trail" aria-hidden="true"></div>
+          </div>
+          <div class="avatar-meta">
+            <div class="avatar-spot-head">
+              <span id="avatar-spot-name" class="avatar-spot-name">Auto</span>
+              <span id="avatar-spot-badge" class="avatar-spot-badge">AUTO</span>
+            </div>
+            <div id="avatar-spot-outfit" class="avatar-spot-outfit">Matches playing artist</div>
+            <div class="avatar-quick-modes" role="radiogroup" aria-label="Avatar mode">
+              <button class="avatar-mode-btn" type="button" data-avatar="auto" role="radio" aria-checked="true" title="Match the artist that is playing (cat for anyone else)">
+                <span class="avatar-mode-glyph" aria-hidden="true">&#9834;</span>
+                <span>Auto</span>
+              </button>
+              <button class="avatar-mode-btn" type="button" data-avatar="cat" role="radio" aria-checked="false" title="Always show the pixel cat">
+                <canvas id="avatar-cat-icon" width="24" height="16" aria-hidden="true"></canvas>
+                <span>Pixel Cat</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="avatar-search-wrap">
+          <input id="avatar-search" class="world-search avatar-search" type="search" placeholder="Search 26 artists or outfits..." autocomplete="off" spellcheck="false" aria-label="Filter timeline avatars" />
+        </div>
+        <div id="avatar-grid" class="avatar-grid" role="radiogroup" aria-label="Choose a timeline artist avatar"></div>
+        <div id="avatar-empty" class="avatar-empty" hidden>No matching artist</div>
       </div>
-      <div id="avatar-grid" class="avatar-grid" role="radiogroup" aria-label="Who walks along the song timeline"></div>
       <div class="setting-row">
         <span class="setting-label">Change music</span>
         <select id="music-switch" class="setting-select" aria-label="When to change music">

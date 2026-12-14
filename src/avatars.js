@@ -21,6 +21,7 @@ export const AVATARS = [
   {
     id: 'weeknd',
     name: 'The Weeknd',
+    outfit: 'After Hours red suit',
     match: ['the weeknd', 'weeknd'],
     colors: { k: '#8d5a3b', h: '#141414', M: '#141414', t: '#c8102e', T: '#111111', p: '#a50d25', s: '#111111' },
     head: [
@@ -45,6 +46,7 @@ export const AVATARS = [
   {
     id: 'joji',
     name: 'Joji',
+    outfit: 'Black jacket & white tee',
     match: ['joji'],
     colors: { k: '#e0b48c', h: '#121212', M: '#3a2a22', t: '#1c1c1c', T: '#e8e8e8', p: '#3a3a3a' },
     head: [
@@ -69,6 +71,7 @@ export const AVATARS = [
   {
     id: 'bieber',
     name: 'Justin Bieber',
+    outfit: 'Pink hoodie & grey sweats',
     match: ['justin bieber'],
     colors: { k: '#f0c8a0', h: '#e8d9a8', M: '#b89a6a', t: '#f4a6c0', T: '#e48aaa', A: '#4a5a7a', p: '#b8b8b8', s: '#f2f2f2' },
     head: [
@@ -93,6 +96,7 @@ export const AVATARS = [
   {
     id: 'chase-atlantic',
     name: 'Chase Atlantic',
+    outfit: 'Black suit & silver chain',
     match: ['chase atlantic'],
     colors: { k: '#e6c0a0', h: '#1a1414', t: '#151515', T: '#f0f0f0', c: '#d8dde4', p: '#141414', s: '#141414' },
     head: [
@@ -117,6 +121,7 @@ export const AVATARS = [
   {
     id: 'neighbourhood',
     name: 'The Neighbourhood',
+    outfit: 'Monochrome black & grey',
     match: ['the neighbourhood', 'neighbourhood', 'the neighborhood', 'neighborhood'],
     colors: { k: '#d0d0d0', h: '#2a2a2a', e: '#000000', m: '#7a7a7a', t: '#111111', A: '#6a6a6a', p: '#3a3a3a', s: '#f2f2f2' },
     head: [
@@ -141,6 +146,7 @@ export const AVATARS = [
   {
     id: 'tory-lanez',
     name: 'Tory Lanez',
+    outfit: 'Beanie, shades & gold chain',
     match: ['tory lanez'],
     colors: { k: '#a8724e', a: '#1e1e1e', M: '#1a1210', t: '#f2f2f2', T: '#f2c14e', p: '#2b4a7a', s: '#f2f2f2' },
     head: [
@@ -165,6 +171,7 @@ export const AVATARS = [
   {
     id: 'doja-cat',
     name: 'Doja Cat',
+    outfit: 'Pink cat ears & crop set',
     match: ['doja cat'],
     colors: { k: '#9a6040', h: '#f7a8d0', a: '#ff3d8b', A: '#ffd0e4', m: '#d8336b', t: '#ff3d8b', p: '#ff8cc0', s: '#f2f2f2' },
     head: [
@@ -189,6 +196,7 @@ export const AVATARS = [
   {
     id: 'lana',
     name: 'Lana Del Rey',
+    outfit: 'Flower crown & white dress',
     match: ['lana del rey'],
     colors: { k: '#f2d0b0', h: '#8a3b1e', H: '#b5562c', a: '#e0405a', A: '#fff4f0', m: '#c0283a', t: '#f6f1e6', T: '#9fc4e8', p: '#f2d0b0', s: '#c0283a' },
     head: [
@@ -213,6 +221,7 @@ export const AVATARS = [
   {
     id: 'tame-impala',
     name: 'Tame Impala',
+    outfit: 'Psychedelic tie-dye shirt',
     match: ['tame impala'],
     colors: { k: '#f0c8a8', h: '#7a5230', M: '#5a3820', t: '#ff8c1a', T: '#8e44ad', A: '#1abc9c', p: '#4a6fa5', s: '#5a3a24' },
     head: [
@@ -237,6 +246,7 @@ export const AVATARS = [
   {
     id: 'billie',
     name: 'Billie Eilish',
+    outfit: 'Neon green hair & baggy fit',
     match: ['billie eilish'],
     colors: { k: '#f5dcc8', h: '#141414', H: '#6cff2e', t: '#7dff3a', T: '#141414', p: '#1a1a1a', s: '#f2f2f2' },
     head: [
@@ -261,6 +271,7 @@ export const AVATARS = [
   {
     id: 'dua-lipa',
     name: 'Dua Lipa',
+    outfit: 'Sparkly top & pink pants',
     match: ['dua lipa'],
     colors: { k: '#e8b890', h: '#101010', m: '#d04060', t: '#c9ccd6', A: '#ffffff', p: '#ff4fa0', s: '#111111' },
     head: [
@@ -285,6 +296,7 @@ export const AVATARS = [
   {
     id: 'travis',
     name: 'Travis Scott',
+    outfit: 'Cactus Jack brown & shades',
     match: ['travis scott'],
     colors: { k: '#7a4a2e', h: '#1e1410', H: '#4a3020', M: '#1e1410', t: '#6b4a2b', p: '#2b2b2b', s: '#c8a070' },
     head: [
@@ -309,6 +321,7 @@ export const AVATARS = [
   {
     id: 'don-toliver',
     name: 'Don Toliver',
+    outfit: 'Purple jacket & tinted shades',
     match: ['don toliver'],
     colors: { k: '#6e4630', h: '#1a1210', H: '#c0782a', g: '#b46cff', t: '#6b2fa8', T: '#1a1a1a', p: '#1e1e1e', s: '#f2f2f2' },
     head: [
@@ -333,6 +346,7 @@ export const AVATARS = [
   {
     id: 'cigarettes-after-sex',
     name: 'Cigarettes After Sex',
+    outfit: 'All-black blazer & white tee',
     match: ['cigarettes after sex'],
     colors: { k: '#e8c8b0', h: '#2a1e18', t: '#1a1a1a', T: '#f0f0f0', p: '#1a1a1a', s: '#111111' },
     head: [
@@ -357,6 +371,7 @@ export const AVATARS = [
   {
     id: 'post-malone',
     name: 'Post Malone',
+    outfit: 'Cowboy hat & patterned shirt',
     match: ['post malone'],
     colors: { k: '#f0c8a8', a: '#8a5a2e', h: '#3a2a1e', A: '#2a2a40', M: '#5a4030', t: '#2e8b57', T: '#f2d14e', p: '#3b5a8a', s: '#5a3a24' },
     head: [
@@ -381,6 +396,7 @@ export const AVATARS = [
   {
     id: 'metro-boomin',
     name: 'Metro Boomin',
+    outfit: 'Black leather & silver chain',
     match: ['metro boomin'],
     colors: { k: '#5a3424', h: '#141010', M: '#141010', a: '#d8d8d8', t: '#151515', p: '#1e1e1e', s: '#f2f2f2' },
     head: [
@@ -405,6 +421,7 @@ export const AVATARS = [
   {
     id: 'sombr',
     name: 'sombr',
+    outfit: 'Shaggy hair & crisp white tee',
     match: ['sombr'],
     colors: { k: '#f0d0b8', h: '#2a1c14', t: '#f4f4f4', p: '#1a1a1a', s: '#111111' },
     head: [
@@ -429,6 +446,7 @@ export const AVATARS = [
   {
     id: 'ariana',
     name: 'Ariana Grande',
+    outfit: 'High ponytail & lilac sweater',
     match: ['ariana grande'],
     colors: { k: '#f0c8a0', h: '#5a3a24', m: '#d06080', t: '#c8a8e0', p: '#f2ecf2', s: '#d8d0e0' },
     head: [
@@ -448,6 +466,206 @@ export const AVATARS = [
       'tttttttttttt',
       'kttttttttttk',
       '.tttttttttt.'
+    ]
+  },
+  {
+    id: 'drake',
+    name: 'Drake',
+    outfit: 'Hotline Bling red puffer',
+    match: ['drake'],
+    colors: { k: '#a67250', h: '#161210', M: '#161210', t: '#cc242c', T: '#adb2ba', a: '#96161e', p: '#3f5f8a', s: '#c88d3a' },
+    head: [
+      '............',
+      '...hhhhhh...',
+      '..hhhhhhhh..',
+      '.hhhhhhhhhh.',
+      '.hkkkkkkkkh.',
+      '.kkekkkkekk.',
+      '..kkkkkkkk..',
+      '..MkkmmkkM..',
+      '...MMMMMM...'
+    ],
+    torso: [
+      '..ttTTTTtt..',
+      '.tttTTTTttt.',
+      '.taaaTTaaat.',
+      '.kttttttttk.',
+      '..pppppppp..'
+    ]
+  },
+  {
+    id: 'charlie-puth',
+    name: 'Charlie Puth',
+    outfit: 'Denim jacket & white tee',
+    match: ['charlie puth'],
+    colors: { k: '#f2cbb0', h: '#5c3c26', H: '#7d563a', t: '#3b649c', T: '#6088c2', A: '#f4f4f4', p: '#1e222b', s: '#f2f2f2' },
+    head: [
+      '...hHhhHh...',
+      '..hHhHhHhh..',
+      '.hhhhhhhhhh.',
+      '.hhkkkkkkhh.',
+      '.hkkkkkkkkh.',
+      '.kkekkkkekk.',
+      '..kkkkkkkk..',
+      '..kkkmmkkk..',
+      '...kkkkkk...'
+    ],
+    torso: [
+      '..tTAAAATt..',
+      '.ttTAAAATtt.',
+      '.tttAAAAttt.',
+      '.kttAAAAttk.',
+      '..pppppppp..'
+    ]
+  },
+  {
+    id: 'nf',
+    name: 'NF',
+    outfit: 'Black cap, hoodie & Timbs',
+    match: ['nf'],
+    colors: { k: '#edd0bc', h: '#2e241e', a: '#141418', A: '#2d2d36', M: '#1e1e24', t: '#1a1a20', T: '#3c3c46', p: '#16161c', s: '#c48a38' },
+    head: [
+      '............',
+      '...aaaaaa...',
+      '..aaaaaaaa..',
+      '.AAAAAAAAAA.',
+      '.hkkkkkkkkh.',
+      '.kkekkkkekk.',
+      '.kMkkkkkkMk.',
+      '..kkMmmMkk..',
+      '...kkkkkk...'
+    ],
+    torso: [
+      '..ttTTTTtt..',
+      '.tttTttTttt.',
+      '.tttttttttt.',
+      '.kttTTTTttk.',
+      '..pppppppp..'
+    ]
+  },
+  {
+    id: 'esdeekid',
+    name: 'EsDeeKid',
+    outfit: 'Black balaclava & streetwear',
+    match: ['esdeekid', 'esdee kid', 'esdee'],
+    colors: { k: '#e8c4a8', a: '#141418', A: '#2d2d38', t: '#1b1b22', T: '#dcdce6', c: '#e2e8f0', p: '#15151a', s: '#2a2a32' },
+    head: [
+      '............',
+      '...aaaaaa...',
+      '..aaaaaaaa..',
+      '.aaaaaaaaaa.',
+      '.aaAaaaaAaa.',
+      '.akekaakeka.',
+      '.aaaaaaaaaa.',
+      '..aaAAAAaa..',
+      '...aaaaaa...'
+    ],
+    torso: [
+      '..aaTTTTaa..',
+      '.tttccccttt.',
+      '.ttTccccTtt.',
+      '.ktttTTtttk.',
+      '..pppppppp..'
+    ]
+  },
+  {
+    id: 'rauf-faik',
+    name: 'Rauf & Faik',
+    outfit: 'Camel coat & black hoodie',
+    match: ['rauf & faik', 'rauf and faik', 'rauf faik'],
+    colors: { k: '#dfb594', h: '#1a1514', M: '#3a2b24', t: '#b89872', T: '#1a1a20', c: '#dce2ea', p: '#1b1b20', s: '#f2f2f2' },
+    head: [
+      '............',
+      '...hhhhhh...',
+      '..hhhhhhhh..',
+      '.hhhhhhhhhh.',
+      '.hkkkkkkkkh.',
+      '.kkekkkkekk.',
+      '..kkkkkkkk..',
+      '..kMkmmkMk..',
+      '...MMMMMM...'
+    ],
+    torso: [
+      '..ttTTTTtt..',
+      '.tttTccTttt.',
+      '.tttTTTTttt.',
+      '.kttTTTTttk.',
+      '..pppppppp..'
+    ]
+  },
+  {
+    id: 'coldplay',
+    name: 'Coldplay',
+    outfit: 'Viva La Vida military jacket',
+    match: ['coldplay', 'chris martin'],
+    colors: { k: '#f2ccb0', h: '#5a402c', H: '#7a5a40', M: '#8a6c56', t: '#1f293d', T: '#e6be48', a: '#d62839', p: '#263042', s: '#1c1c22' },
+    head: [
+      '...hHhhHh...',
+      '..hhhhhhhh..',
+      '.hhhhhhhhhh.',
+      '.hhkkkkkkhh.',
+      '.hkkkkkkkkh.',
+      '.kkekkkkekk.',
+      '..kkkkkkkk..',
+      '..kMkmmkMk..',
+      '...kkkkkk...'
+    ],
+    torso: [
+      '..TTttttTT..',
+      '.tttTTTTttt.',
+      '.atttTTttta.',
+      '.ktttTTtttk.',
+      '..pppppppp..'
+    ]
+  },
+  {
+    id: 'tv-girl',
+    name: 'TV Girl',
+    outfit: 'Pink & blue retro knit',
+    match: ['tv girl'],
+    colors: { k: '#f2ccb4', h: '#241820', g: '#111118', t: '#ff2e88', T: '#2563eb', A: '#fff0f7', p: '#181a28', s: '#141418' },
+    head: [
+      '............',
+      '...hhhhhh...',
+      '..hhhhhhhh..',
+      '.hhhhhhhhhh.',
+      '.hkkkkkkkkh.',
+      '.kggggggggk.',
+      '..kkkkkkkk..',
+      '..kkkmmkkk..',
+      '...kkkkkk...'
+    ],
+    torso: [
+      '..ttAAAATT..',
+      '.ttttTTTTTT.',
+      '.ttttTTTTTT.',
+      '.ktttTTTTtk.',
+      '..pppppppp..'
+    ]
+  },
+  {
+    id: 'martin-garrix',
+    name: 'Martin Garrix',
+    outfit: 'STMPD + tee & headphones',
+    match: ['martin garrix'],
+    colors: { k: '#f2ccb0', h: '#5e4028', H: '#7d593c', a: '#e8ecf2', A: '#2d323e', t: '#141418', T: '#f2f2f2', p: '#1d1d24', s: '#f2f2f2' },
+    head: [
+      '..h.hhhh.h..',
+      '..hHhhhhHh..',
+      '.hhhhhhhhhh.',
+      '.hkkkkkkkkh.',
+      '.hkkkkkkkkh.',
+      '.kkekkkkekk.',
+      '..kkkkkkkk..',
+      '..kkkmmkkk..',
+      '...kkkkkk...'
+    ],
+    torso: [
+      '..aAttttAa..',
+      '.ttttTttttt.',
+      '.tttTTTtttt.',
+      '.ktttTttttk.',
+      '..pppppppp..'
     ]
   }
 ];
@@ -506,6 +724,71 @@ export function paintAvatar(ctx, id, x, y, scale = 1, frame = {}) {
   f.rows.forEach((row, ry) => {
     for (let rx = 0; rx < row.length; rx++) {
       const c = f.colors[row[rx]];
+      if (c) {
+        ctx.fillStyle = c;
+        ctx.fillRect(x + rx * scale, y + ry * scale, scale, scale);
+      }
+    }
+  });
+}
+
+// Draw the timeline pixel cat onto a 2D context for UI previews
+export function paintCat(ctx, x, y, scale = 2, { step = false, blink = false, accent = '#ff8da1', accent2 = '#ffd180', fur = '#fff0f3', outline = '#120a0e' } = {}) {
+  const faceTop = blink ? 'ffffffffff' : 'fwyffwyfff';
+  const faceLow = blink ? 'ffffffffff' : 'fyyffyyfff';
+  const rows = step
+    ? [
+        'ffff.......f......f.',
+        'f..f......fef....fef',
+        'f.........ffffffffff',
+        `ff........${faceTop}`,
+        `ff........${faceLow}`,
+        'ff........ffffnffff.',
+        'ssssfffffcccffmfff..',
+        '.fffffffffffffffff..',
+        '..ffffbbbbbbffffff..',
+        '.....pp....pp.......'
+      ]
+    : [
+        'ffff.......f......f.',
+        'f..f......fef....fef',
+        'f.........ffffffffff',
+        `ff........${faceTop}`,
+        `ff........${faceLow}`,
+        'ff........ffffnffff.',
+        'ssssfffffcccffmfff..',
+        '.fffffffffffffffff..',
+        '..ffffbbbbbbffffff..',
+        '...fff......ffff....',
+        '...fff......ffff....',
+        '....pp.......pp.....'
+      ];
+  const colors = {
+    f: fur,
+    s: '#c8b8c4',
+    e: accent,
+    w: '#ffffff',
+    y: outline,
+    n: accent,
+    c: accent2,
+    m: outline,
+    b: '#ffffff',
+    p: accent
+  };
+  const filled = new Set();
+  rows.forEach((row, ry) => {
+    for (let rx = 0; rx < row.length; rx++) if (colors[row[rx]]) filled.add(`${rx},${ry}`);
+  });
+  ctx.fillStyle = outline;
+  filled.forEach((key) => {
+    const [rx, ry] = key.split(',').map(Number);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      if (!filled.has(`${rx + dx},${ry + dy}`)) ctx.fillRect(x + (rx + dx) * scale, y + (ry + dy) * scale, scale, scale);
+    }
+  });
+  rows.forEach((row, ry) => {
+    for (let rx = 0; rx < row.length; rx++) {
+      const c = colors[row[rx]];
       if (c) {
         ctx.fillStyle = c;
         ctx.fillRect(x + rx * scale, y + ry * scale, scale, scale);

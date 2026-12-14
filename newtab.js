@@ -7,7 +7,7 @@ import { fontSupports, renderPixelText } from './src/pixelFont.js';
 import { Spotify, getRedirectUrl } from './src/spotify.js';
 import { VIBES, TIMES, vibeFor, timeOfDay, musicQuery } from './src/music.js';
 import { getLyrics } from './src/lyrics.js';
-import { AVATARS, getAvatar, matchAvatar, paintAvatar } from './src/avatars.js';
+import { AVATARS, getAvatar, matchAvatar, paintAvatar, paintCat } from './src/avatars.js';
 
 const canvas = document.getElementById('pixel-canvas');
 const engine = new PixelEngine(canvas);
@@ -162,6 +162,8 @@ function getActiveTheme() {
 
 function refreshTheme() {
   applyThemeToUI(getActiveTheme(), currentSettings);
+  if (typeof renderAvatarCatIcon === 'function') renderAvatarCatIcon();
+  if (typeof renderAvatarSpotlight === 'function') renderAvatarSpotlight();
 }
 
 async function selectTheme(partial) {
@@ -686,7 +688,9 @@ async function refreshNowPlaying() {
     if (!item) {
       nowPlayingEl.hidden = true;
       playerSync = null;
+      playingArtists = [];
       setLyricsInfo('');
+      if (currentSettings) renderAvatarPicker(currentSettings);
       return;
     }
     nowPlayingEl.hidden = false;
@@ -708,6 +712,7 @@ async function refreshNowPlaying() {
     }
     npTitle.textContent = item.name;
     playingArtists = (item.artists || []).map((a) => a.name);
+    if (currentSettings) renderAvatarPicker(currentSettings);
     npArtist.textContent = (item.artists || []).map((a) => a.name).join(', ') || (item.show && item.show.name) || '';
     npPlay.innerHTML = st.is_playing ? '&#10074;&#10074;' : '&#9654;';
     npPlay.setAttribute('aria-label', st.is_playing ? 'Pause' : 'Play');
@@ -1466,48 +1471,180 @@ async function setLyricsStyle(style) {
 }
 lyricsStyleSelect.addEventListener('change', () => setLyricsStyle(lyricsStyleSelect.value));
 
-// Timeline avatar picker: Auto, Cat, then every artist
+// Timeline avatar picker: Spotlight preview, Auto/Cat quick modes, search, and artist grid
 const avatarGrid = document.getElementById('avatar-grid');
 const avatarInfo = document.getElementById('avatar-info');
+const avatarSearch = document.getElementById('avatar-search');
+const avatarEmpty = document.getElementById('avatar-empty');
+const avatarSpotCanvas = document.getElementById('avatar-spotlight-canvas');
+const avatarSpotName = document.getElementById('avatar-spot-name');
+const avatarSpotBadge = document.getElementById('avatar-spot-badge');
+const avatarSpotOutfit = document.getElementById('avatar-spot-outfit');
+const avatarCatIcon = document.getElementById('avatar-cat-icon');
+const avatarModeBtns = document.querySelectorAll('.avatar-mode-btn');
+
+let hoveredAvatarId = null;
+let avatarAnimTick = 0;
+
+function catThemeColors() {
+  const pal = (currentSettings && getActiveTheme().palette) || {};
+  const ground = pal.ground || [];
+  return {
+    accent: pal.accent || '#ff8da1',
+    accent2: pal.accent2 || '#ffd180',
+    fur: pal.uiText || '#fff0f3',
+    outline: ground[ground.length - 1] || '#120a0e'
+  };
+}
+
+function renderAvatarCatIcon() {
+  if (!avatarCatIcon) return;
+  const ctx = avatarCatIcon.getContext('2d');
+  ctx.clearRect(0, 0, avatarCatIcon.width, avatarCatIcon.height);
+  paintCat(ctx, 2, 2, 1, catThemeColors());
+}
+
+function renderAvatarSpotlight() {
+  if (!avatarSpotCanvas) return;
+  const pick = currentSettings
+    ? (currentSettings.timelineAvatar === 'cat' || getAvatar(currentSettings.timelineAvatar) ? currentSettings.timelineAvatar : 'auto')
+    : 'auto';
+  const previewId = hoveredAvatarId || pick;
+  const previewAvatar = getAvatar(previewId);
+
+  let renderId = null;
+  let titleText = 'Auto';
+  let badgeText = '';
+  let outfitText = 'Matches playing Spotify artist';
+
+  if (hoveredAvatarId && previewAvatar) {
+    renderId = previewAvatar.id;
+    titleText = previewAvatar.name;
+    badgeText = 'PREVIEW';
+    outfitText = previewAvatar.outfit || 'Signature outfit';
+  } else if (pick === 'auto') {
+    const matchedId = matchAvatar(playingArtists);
+    const matched = matchedId && getAvatar(matchedId);
+    renderId = matched ? matched.id : null;
+    titleText = matched ? `Auto · ${matched.name}` : 'Auto · Pixel Cat';
+    badgeText = 'AUTO';
+    outfitText = matched ? (matched.outfit || 'Matched from current song') : 'Follows playing artist (cat fallback)';
+  } else if (pick === 'cat') {
+    renderId = null;
+    titleText = 'Pixel Cat';
+    badgeText = '';
+    outfitText = 'Classic scene companion';
+  } else if (previewAvatar) {
+    renderId = previewAvatar.id;
+    titleText = previewAvatar.name;
+    badgeText = '';
+    outfitText = previewAvatar.outfit || 'Signature outfit';
+  }
+
+  avatarSpotName.textContent = titleText;
+  avatarSpotOutfit.textContent = outfitText;
+  avatarSpotBadge.textContent = badgeText;
+  avatarSpotBadge.hidden = !badgeText;
+
+  const ctx = avatarSpotCanvas.getContext('2d');
+  ctx.clearRect(0, 0, avatarSpotCanvas.width, avatarSpotCanvas.height);
+  const step = avatarAnimTick % 2 === 1;
+  const blink = avatarAnimTick % 14 === 13;
+  if (renderId) {
+    const bob = step ? 1 : 0;
+    paintAvatar(ctx, renderId, 6, 4 + bob, 3, { legs: step ? 'walkB' : 'walkA', blink });
+  } else {
+    const bob = step ? -2 : 0;
+    paintCat(ctx, 4, 28 + bob, 2, { ...catThemeColors(), step, blink });
+  }
+}
+
+async function selectTimelineAvatar(id) {
+  hoveredAvatarId = null;
+  currentSettings = await saveSettings({ timelineAvatar: id });
+  applyDisplaySettings(currentSettings);
+}
+
 function buildAvatarGrid() {
-  const choices = [
-    { id: 'auto', name: 'Auto', glyph: '\u266A' },
-    { id: 'cat', name: 'Cat', glyph: '=^.^=' },
-    ...AVATARS
-  ];
-  choices.forEach((choice) => {
+  AVATARS.forEach((avatar) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'avatar-tile';
-    btn.dataset.avatar = choice.id;
+    btn.dataset.avatar = avatar.id;
+    btn.dataset.search = `${avatar.name} ${avatar.outfit || ''} ${(avatar.match || []).join(' ')}`.toLowerCase();
     btn.setAttribute('role', 'radio');
-    btn.title = choice.id === 'auto' ? 'Match the artist that is playing (cat for anyone else)' : choice.name;
-    if (choice.glyph) {
-      const glyph = document.createElement('span');
-      glyph.className = 'avatar-glyph';
-      glyph.textContent = choice.glyph;
-      btn.appendChild(glyph);
-    } else {
-      const canvas = document.createElement('canvas');
-      canvas.width = 42;
-      canvas.height = 57;
-      paintAvatar(canvas.getContext('2d'), choice.id, 3, 3, 3);
-      btn.appendChild(canvas);
-    }
+    btn.title = avatar.outfit ? `${avatar.name} — ${avatar.outfit}` : avatar.name;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 42;
+    canvas.height = 57;
+    paintAvatar(canvas.getContext('2d'), avatar.id, 3, 3, 3);
+    btn.appendChild(canvas);
+
     const label = document.createElement('span');
-    label.textContent = choice.name;
+    label.textContent = avatar.name;
     btn.appendChild(label);
-    btn.addEventListener('click', async () => {
-      currentSettings = await saveSettings({ timelineAvatar: choice.id });
-      applyDisplaySettings(currentSettings);
+
+    btn.addEventListener('click', () => selectTimelineAvatar(avatar.id));
+    btn.addEventListener('mouseenter', () => {
+      hoveredAvatarId = avatar.id;
+      renderAvatarSpotlight();
+    });
+    btn.addEventListener('mouseleave', () => {
+      if (hoveredAvatarId === avatar.id) {
+        hoveredAvatarId = null;
+        renderAvatarSpotlight();
+      }
+    });
+    btn.addEventListener('focus', () => {
+      hoveredAvatarId = avatar.id;
+      renderAvatarSpotlight();
+    });
+    btn.addEventListener('blur', () => {
+      if (hoveredAvatarId === avatar.id) {
+        hoveredAvatarId = null;
+        renderAvatarSpotlight();
+      }
     });
     avatarGrid.appendChild(btn);
   });
 }
+
+avatarModeBtns.forEach((btn) => {
+  btn.addEventListener('click', () => selectTimelineAvatar(btn.dataset.avatar));
+});
+
+function filterAvatarGrid() {
+  if (!avatarSearch) return;
+  const q = avatarSearch.value.trim().toLowerCase();
+  let visible = 0;
+  avatarGrid.querySelectorAll('.avatar-tile').forEach((btn) => {
+    const show = !q || btn.dataset.search.includes(q);
+    btn.hidden = !show;
+    if (show) visible++;
+  });
+  if (avatarEmpty) avatarEmpty.hidden = visible > 0;
+}
+
+if (avatarSearch) {
+  avatarSearch.addEventListener('input', filterAvatarGrid);
+}
+
 buildAvatarGrid();
+
+setInterval(() => {
+  if (!document.body.classList.contains('sidebar-open') || viewSettings.hidden) return;
+  avatarAnimTick++;
+  renderAvatarSpotlight();
+}, 280);
 
 function renderAvatarPicker(s) {
   const pick = s.timelineAvatar === 'cat' || getAvatar(s.timelineAvatar) ? s.timelineAvatar : 'auto';
+  avatarModeBtns.forEach((btn) => {
+    const on = btn.dataset.avatar === pick;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-checked', String(on));
+  });
   avatarGrid.querySelectorAll('.avatar-tile').forEach((btn) => {
     const on = btn.dataset.avatar === pick;
     btn.classList.toggle('active', on);
@@ -1515,6 +1652,8 @@ function renderAvatarPicker(s) {
   });
   const avatar = getAvatar(pick);
   avatarInfo.textContent = pick === 'auto' ? 'Auto' : pick === 'cat' ? 'Cat' : avatar.name;
+  renderAvatarCatIcon();
+  renderAvatarSpotlight();
 }
 
 musicSwitchSelect.addEventListener('change', async () => {

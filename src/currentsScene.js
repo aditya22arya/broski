@@ -1,4 +1,5 @@
-import { hexToRgb, mixHex, rgba } from './pixelHelpers.js';
+import { PixelPen, hexToRgb, mixHex, rgba } from './pixelHelpers.js';
+
 // Tame Impala "Currents": lavender flow lines bent around a chrome ball, a red beam feeding it
 // from the top-left and a molten trail running out underneath.
 
@@ -228,63 +229,88 @@ function drawField(W, H, t, L) {
   fctx.putImageData(img, 0, 0);
 }
 
-function drawBeam(pen, t, L, H) {
+function beamPoints(L, H) {
   const { sx, sy, R, bx, by, dx, dy } = L;
   const ex = sx - dx * R * 0.96;
   const ey = sy - dy * R * 0.96;
-  const len = Math.hypot(ex - bx, ey - by);
-  const steps = Math.ceil(len * 2);
+  const steps = Math.ceil(Math.hypot(ex - bx, ey - by) * 2);
   const scale = H / 216;
-  const pulseAt = (t * 0.32) % 1;
-  const at = (s) => {
-    const widen = s > 0.8 ? (s - 0.8) / 0.2 : 0;
-    return [bx + (ex - bx) * s, by + (ey - by) * s, Math.max(1, Math.round((1 + widen * 2) * scale)), widen];
-  };
-  // Outline first, then the core, so later steps never paint over the red
-  for (let i = 0; i <= steps; i++) {
-    const [x, y, r] = at(i / steps);
-    pen.disc(x, y, r + 1, '#4a0820');
-  }
+  const pts = [];
   for (let i = 0; i <= steps; i++) {
     const s = i / steps;
-    const [x, y, r, widen] = at(s);
-    pen.disc(x, y, r, widen > 0.3 ? '#ff3d7f' : '#ff2a4a');
-    pen.px(x - 1, y - 1, 1, 1, Math.abs(s - pulseAt) < 0.03 ? '#fff1f4' : '#ff9aae');
+    const widen = s > 0.8 ? (s - 0.8) / 0.2 : 0;
+    pts.push({ s, x: bx + (ex - bx) * s, y: by + (ey - by) * s, r: Math.max(1, Math.round((1 + widen * 2) * scale)), widen });
   }
-  const flicker = 0.24 + Math.sin(t * 3.1) * 0.06;
-  pen.glow(ex, ey, Math.round(R * 0.9), '#ff3d7f', flicker);
+  return { pts, ex, ey };
 }
 
-function trailPoint(s, L, W, H) {
+function trailPoints(L, W, H) {
   const { sx, sy, R } = L;
   const x0 = sx + R * 0.3;
   const y0 = sy + R * 0.95;
   const x1 = W * 0.67;
   const y1 = H + 6;
-  return [x0 + (x1 - x0) * s + R * 0.75 * Math.sin(s * 7.2 + 0.4) * s, y0 + (y1 - y0) * s];
-}
-
-function drawTrail(pen, t, L, W, H) {
   const scale = H / 216;
   const steps = Math.ceil(H * 0.9);
-  for (let pass = 0; pass < 2; pass++) {
-    for (let i = 0; i <= steps; i++) {
-      const s = i / steps;
-      const [x, y] = trailPoint(s, L, W, H);
-      const r = Math.max(1, Math.round((1 + s * 2.6) * scale));
-      if (pass === 0) {
-        pen.disc(x, y, r + 1, '#1a0610');
-        continue;
-      }
-      const g = s * (TRAIL.length - 1);
-      const gi = Math.min(TRAIL.length - 2, Math.floor(g));
-      let col = mixHex(TRAIL[gi], TRAIL[gi + 1], g - gi);
-      // Hot blobs sliding down the stream
-      if (Math.sin(s * 16 - t * 2.6) > 0.72) col = mixHex(col, '#fff6d5', 0.45);
-      pen.disc(x, y, r, col);
-      if (r > 1) pen.px(x - r + 1, y, 1, 1, mixHex(col, '#ffffff', 0.5));
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const s = i / steps;
+    const g = s * (TRAIL.length - 1);
+    const gi = Math.min(TRAIL.length - 2, Math.floor(g));
+    const col = mixHex(TRAIL[gi], TRAIL[gi + 1], g - gi);
+    pts.push({
+      s,
+      x: x0 + (x1 - x0) * s + R * 0.75 * Math.sin(s * 7.2 + 0.4) * s,
+      y: y0 + (y1 - y0) * s,
+      r: Math.max(1, Math.round((1 + s * 2.6) * scale)),
+      col,
+      hot: mixHex(col, '#fff6d5', 0.45),
+      shine: mixHex(col, '#ffffff', 0.5)
+    });
+  }
+  return pts;
+}
+
+// Beam and trail shapes never change, so they're drawn once per screen size; each frame only
+// repaints the pulse running down the beam and the hot blobs sliding along the trail.
+let overlay = null;
+
+function buildOverlay(W, H, L) {
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const pen = new PixelPen(canvas.getContext('2d'));
+  const trail = trailPoints(L, W, H);
+  const beam = beamPoints(L, H);
+  // Outlines first, then the cores, so later steps never paint over the colour
+  trail.forEach((p) => pen.disc(p.x, p.y, p.r + 1, '#1a0610'));
+  trail.forEach((p) => {
+    pen.disc(p.x, p.y, p.r, p.col);
+    if (p.r > 1) pen.px(p.x - p.r + 1, p.y, 1, 1, p.shine);
+  });
+  beam.pts.forEach((p) => pen.disc(p.x, p.y, p.r + 1, '#4a0820'));
+  beam.pts.forEach((p) => {
+    pen.disc(p.x, p.y, p.r, p.widen > 0.3 ? '#ff3d7f' : '#ff2a4a');
+    pen.px(p.x - 1, p.y - 1, 1, 1, '#ff9aae');
+  });
+  return { W, H, canvas, trail, beam };
+}
+
+function drawStreams(pen, t, L, W, H) {
+  if (!overlay || overlay.W !== W || overlay.H !== H) overlay = buildOverlay(W, H, L);
+  pen.ctx.drawImage(overlay.canvas, 0, 0);
+  for (const p of overlay.trail) {
+    if (Math.sin(p.s * 16 - t * 2.6) > 0.72) {
+      pen.disc(p.x, p.y, p.r, p.hot);
+      if (p.r > 1) pen.px(p.x - p.r + 1, p.y, 1, 1, p.shine);
     }
   }
+  const pulseAt = (t * 0.32) % 1;
+  for (const p of overlay.beam.pts) {
+    if (Math.abs(p.s - pulseAt) < 0.03) pen.px(p.x - 1, p.y - 1, 1, 1, '#fff1f4');
+  }
+  const flicker = 0.24 + Math.sin(t * 3.1) * 0.06;
+  pen.glow(overlay.beam.ex, overlay.beam.ey, Math.round(L.R * 0.9), '#ff3d7f', flicker);
 }
 
 function drawSplash(pen, t, L) {
@@ -305,8 +331,7 @@ export function renderCurrents(pen, theme, W, H, t) {
   const L = layout(W, H);
   drawField(W, H, t, L);
   pen.ctx.drawImage(field, 0, 0);
-  drawTrail(pen, t, L, W, H);
-  drawBeam(pen, t, L, H);
+  drawStreams(pen, t, L, W, H);
   drawSplash(pen, t, L);
   pen.px(0, 0, W, 2, rgba('#000000', 0.35));
 }

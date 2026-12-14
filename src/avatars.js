@@ -120,25 +120,37 @@ export const AVATARS = [
   {
     id: 'chase-atlantic',
     name: 'Chase Atlantic',
-    outfit: 'Black suit & silver chain',
+    outfit: 'Leather coat, rose, red shades & chains',
     match: ['chase atlantic'],
-    colors: { k: '#e6c0a0', h: '#1a1414', t: '#151515', T: '#f0f0f0', c: '#d8dde4', p: '#141414', s: '#141414' },
+    colors: {
+      k: '#e8c2a4',
+      h: '#141014',
+      H: '#4a2030',
+      g: '#d91e48',
+      m: '#9e4a52',
+      t: '#161418',
+      T: '#2d2630',
+      a: '#d91e48',
+      c: '#e2e8f0',
+      p: '#121014',
+      s: '#0d0b0e'
+    },
     head: [
-      '...hhhhhh...',
-      '..hhhhhhhh..',
+      '..h.hhhh.h..',
+      '.hHhhhhhhHh.',
       '.hhhhhhhhhh.',
-      '.hhhkkkkkhh.',
+      'hhHkkkkkkHhh',
       'hhkkkkkkkkhh',
-      'hhkekkkkekhh',
-      'hhkkkkkkkkhh',
-      'hhkkkmmkkkhh',
-      'hhhkkkkkkhhh'
+      'hhgggkkggghh',
+      '.hkkkkkkkkh.',
+      '..kkkmmkkk..',
+      '...kkkkkk...'
     ],
     torso: [
-      'hhttTTTTtthh',
-      '.ttTccccTtt.',
-      '.tttTTTTttt.',
-      '.kttttttttk.',
+      '..tTkkkkTt..',
+      '.ttckcckctt.',
+      '.ttakcckTtt.',
+      '.kttkkkkttk.',
       '..pppppppp..'
     ]
   },

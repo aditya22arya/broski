@@ -15,11 +15,11 @@ const spotify = new Spotify();
 
 const sidebarToggle = document.getElementById('sidebar-toggle');
 const tabScenes = document.getElementById('tab-scenes');
-const tabSettings = document.getElementById('tab-settings');
 const tabSpotify = document.getElementById('tab-spotify');
+const tabSettings = document.getElementById('tab-settings');
 const viewScenes = document.getElementById('view-scenes');
-const viewSettings = document.getElementById('view-settings');
 const viewSpotify = document.getElementById('view-spotify');
+const viewSettings = document.getElementById('view-settings');
 const sidebarClose = document.getElementById('sidebar-close');
 const leftArrowBar = document.getElementById('left-arrow-bar');
 const leftSidebarClose = document.getElementById('left-sidebar-close');
@@ -109,8 +109,8 @@ function setSidebarTab(tab) {
   const active = tab === 'settings' || tab === 'spotify' ? tab : 'scenes';
   const tabs = [
     ['scenes', tabScenes, viewScenes],
-    ['settings', tabSettings, viewSettings],
-    ['spotify', tabSpotify, viewSpotify]
+    ['spotify', tabSpotify, viewSpotify],
+    ['settings', tabSettings, viewSettings]
   ];
   tabs.forEach(([key, btn, view]) => {
     const on = key === active;
@@ -1260,8 +1260,8 @@ tabScenes.addEventListener('click', () => {
   setSidebarTab('scenes');
   setTimeout(() => searchInput.focus(), 40);
 });
-tabSettings.addEventListener('click', () => setSidebarTab('settings'));
 tabSpotify.addEventListener('click', () => setSidebarTab('spotify'));
+tabSettings.addEventListener('click', () => setSidebarTab('settings'));
 sidebarClose.addEventListener('click', () => setSidebarOpen(false));
 leftArrowBar.addEventListener('click', () => setLeftSidebarOpen(true));
 leftSidebarClose.addEventListener('click', () => setLeftSidebarOpen(false));

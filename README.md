@@ -26,10 +26,10 @@ A Manifest V3 Brave (and Chromium) New Tab & toolbar extension featuring **261 p
     - **Brave Search Bar** (`Ask anything, find anything...`) — searches Brave Search or navigates directly to any URL/domain you type.
     - **Suggested Sites** — pulls from Brave's `topSites` and recent bookmarks, plus custom pinned links (`+ Add` to add, `×` to remove).
     - **Mood, Day, Speed, Gallery & Places & Worlds** selectors and shuffle buttons.
+  - **Spotify Tab**: Setup, song/playlist search, device picker, volume slider, scene music sync, lyrics styles, and timeline avatar picker.
   - **Settings Tab** (or press `,`):
     - **Display**: Clock toggle/format/size, Auto-rotate (`Off`, `Every new tab`, `Every minute`, `Every hour`, `Every day`), Rotate pool (`All scenes`, `Animations (101)`, `Places & Worlds (160)`), Scene transitions (`None`, `Smooth crossfade`, `Pixel dissolve`, `Mosaic`, `Iris`, `Retro fade`, `Random`), and Pixel resolution (`Chunky` 162p, `Normal` 216p, `Fine` 288p).
     - **Effects**: Interactive **Click effects** (fireworks, ripples, birds, sparkles), **Night lantern cursor**, **Parallax depth**, **Soft glow on lights**, and **Pixel mouse cursor**.
-  - **Spotify Tab**: Setup, song/playlist search, device picker, volume slider, scene music sync, lyrics styles, and timeline avatar picker.
 - **Left Bookmarks Sidebar** (closed by default — press `B` or click the left-edge `›` bar): Quick access to your Brave bookmarks bar.
 - **Toolbar Popup**: Click the extension icon in Brave's toolbar to preview the live pixel animation and switch Mood & Day themes, Places & Worlds, or animation speed from any tab. Changes sync live to your New Tab.
 
@@ -42,9 +42,9 @@ A Manifest V3 Brave (and Chromium) New Tab & toolbar extension featuring **261 p
   - **Pin current playlist**: Lock your currently playing Spotify playlist/album to the active vibe.
 - **In-Scene Synced Lyrics**: Fetches time-synced karaoke lyrics from [LRCLIB](https://lrclib.net) (no extra API key required; automatically transliterates Hindi Devanagari lyrics into Hinglish) and renders them directly inside the pixel scene in 11 styles:
   - `Fits the scene` (auto), `Random each scene`, `Neon sign`, `Chalkboard`, `Scoreboard`, `Plane banner`, `On the water`, `Retro TV`, `Bulb marquee`, `Split-flap board`, `Paper lantern`, `Film subtitles`, and `Hologram`.
-- **Interactive Song Trail & 26 Artist Avatars**:
+- **Interactive Song Trail & 29 Artist Avatars**:
   - Click anywhere along the bottom song progress trail to seek to that point in the track.
-  - Choose who walks/dances along the trail: **Auto** (automatically matches the playing artist across **26 custom pixel avatars** with signature outfits and dances, falling back to the **Pixel Cat**), **Pixel Cat**, or search and pick any avatar manually with a live animated spotlight preview.
+  - Choose who walks/dances along the trail: **Auto** (automatically matches the playing artist across **29 custom pixel avatars** with signature outfits and dances, falling back to the **Pixel Cat**), **Pixel Cat**, or search and pick any avatar manually with a live animated spotlight preview.
 
 ---
 

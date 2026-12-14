@@ -703,6 +703,81 @@ export const AVATARS = [
       '.ktttTttttk.',
       '..pppppppp..'
     ]
+  },
+  {
+    id: 'chainsmokers',
+    name: 'The Chainsmokers',
+    outfit: 'Backwards cap, bomber & white tee',
+    match: ['the chainsmokers', 'chainsmokers'],
+    colors: { k: '#f0c8a8', h: '#4a3222', a: '#1c2434', A: '#2f3d57', t: '#1e222b', T: '#f2f2f2', c: '#d8dee9', p: '#202632', s: '#f2f2f2' },
+    head: [
+      '............',
+      '...aaaaaa...',
+      '..aaaaaaaa..',
+      '.aaaaaaaaAA.',
+      '.hkkkkkkkkh.',
+      '.kkekkkkekk.',
+      '..kkkkkkkk..',
+      '..kkkmmkkk..',
+      '...kkkkkk...'
+    ],
+    torso: [
+      '..ttTTTTtt..',
+      '.tttTccTttt.',
+      '.tttTTTTttt.',
+      '.kttTTTTttk.',
+      '..pppppppp..'
+    ]
+  },
+  {
+    id: 'alan-walker',
+    name: 'Alan Walker',
+    outfit: 'Black hoodie & signature face mask',
+    match: ['alan walker'],
+    colors: { k: '#f0ccb4', h: '#7a5a3a', t: '#111216', T: '#242730', a: '#17191e', A: '#e2e8f0', c: '#cbd5e1', p: '#14161b', s: '#1c1f26' },
+    head: [
+      '...tttttt...',
+      '..tttttttt..',
+      '.tttTTTTttt.',
+      '.tthhhhhhtt.',
+      '.tkkkkkkkkt.',
+      '.tkekkkkekT.',
+      '.taaaaaaaaT.',
+      '..aaAAAAaa..',
+      '...aaaaaa...'
+    ],
+    torso: [
+      '..ttTTTTtt..',
+      '.tttcAActtt.',
+      '.tttAAAAttt.',
+      '.kttttttttk.',
+      '..pppppppp..'
+    ]
+  },
+  {
+    id: 'eminem',
+    name: 'Eminem',
+    outfit: 'Bleached hair, grey hoodie & chain',
+    match: ['eminem', 'slim shady', 'marshall mathers'],
+    colors: { k: '#f2ccb4', h: '#f3d97d', H: '#e0be55', M: '#c8b08a', t: '#5c6472', T: '#f4f4f4', c: '#d8dee9', p: '#20242c', s: '#f2f2f2' },
+    head: [
+      '............',
+      '...hhhhhh...',
+      '..hhHhhHhh..',
+      '.hhhhhhhhhh.',
+      '.hkkkkkkkkh.',
+      '.kkekkkkekk.',
+      '..kkkkkkkk..',
+      '..kMkmmkMk..',
+      '...MMMMMM...'
+    ],
+    torso: [
+      '..ttTTTTtt..',
+      '.tttTccTttt.',
+      '.tttcTTcttt.',
+      '.kttTTTTttk.',
+      '..pppppppp..'
+    ]
   }
 ];
 
@@ -726,7 +801,7 @@ const ARM_STYLES = {
 };
 const DEFAULT_ARMS = { L: { u: 't', f: 't', h: 'k' }, R: { u: 't', f: 't', h: 'k' } };
 
-// Iconic 8-beat choreography for each of the 26 avatars
+// Iconic 8-beat choreography for each of the 29 avatars
 const DANCES = {
   weeknd: {
     name: 'Moonwalk & Spin',
@@ -1090,6 +1165,48 @@ const DANCES = {
       { hx: 0, hy: -1, tx: 0, ty: -1, lx: 0, ly: -1, armL: 'up', armR: 'up', legs: 'jump' },
       { hx: -1, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'upOut', armR: 'keys', legs: 'squat' },
       { hx: 1, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'keys', armR: 'upOut', legs: 'wide' }
+    ]
+  },
+  chainsmokers: {
+    name: 'Festival Jump & Fist Pump',
+    fps: 6.8,
+    frames: [
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'upOut', legs: 'squat' },
+      { hx: 0, hy: -2, tx: 0, ty: -2, lx: 0, ly: -2, armL: 'upOut', armR: 'upOut', legs: 'jump' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'mic', armR: 'pump', legs: 'stepL', prop: 'micL' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'pump', armR: 'up', legs: 'stepR' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'upOut', armR: 'pump', legs: 'squat' },
+      { hx: 0, hy: -2, tx: 0, ty: -2, lx: 0, ly: -2, armL: 'up', armR: 'up', legs: 'jump' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'pump', armR: 'mic', legs: 'wide', prop: 'micR' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'upOut', armR: 'wave', legs: 'wide' }
+    ]
+  },
+  'alan-walker': {
+    name: 'Faded Hood-Up Bounce',
+    fps: 5.8,
+    frames: [
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'keys', armR: 'keys', legs: 'wide' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'keys', armR: 'upOut', legs: 'stepL' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'keys', armR: 'keys', legs: 'squat' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'upOut', armR: 'keys', legs: 'stepR' },
+      { hx: 0, hy: -1, tx: 0, ty: -1, lx: 0, ly: -1, armL: 'upOut', armR: 'upOut', legs: 'jump' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'chest', armR: 'keys', legs: 'squat' },
+      { hx: -1, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'hat', armR: 'keys', legs: 'wide' },
+      { hx: 1, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'keys', armR: 'point', legs: 'wide', prop: 'sparkleR' }
+    ]
+  },
+  eminem: {
+    name: '8 Mile Mic Flow',
+    fps: 6.4,
+    frames: [
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'mic', armR: 'pump', legs: 'squat', prop: 'micL' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'mic', armR: 'out', legs: 'stepL', prop: 'micL' },
+      { hx: 1, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'mic', armR: 'point', legs: 'squat', prop: 'micL' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'mic', armR: 'chest', legs: 'wide', prop: 'micL' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'mic', legs: 'squat', prop: 'micR' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'out', armR: 'mic', legs: 'stepR', prop: 'micR' },
+      { hx: -1, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'point', armR: 'mic', legs: 'squat', prop: 'micR' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'upOut', armR: 'mic', legs: 'wide', prop: 'micR' }
     ]
   }
 };

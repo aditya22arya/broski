@@ -1082,8 +1082,8 @@ body.left-sidebar-open .now-playing {
 .avatar-stage {
   position: relative;
   flex-shrink: 0;
-  width: 56px;
-  height: 66px;
+  width: 60px;
+  height: 69px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1093,8 +1093,8 @@ body.left-sidebar-open .now-playing {
 }
 
 .avatar-stage canvas {
-  width: 48px;
-  height: 60px;
+  width: 54px;
+  height: 63px;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   z-index: 1;

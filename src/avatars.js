@@ -11,12 +11,34 @@ const LEGS = {
   walkB: ['...pppppp...', '....pppp....', '....ssss....']
 };
 
+const DANCE_LEGS = {
+  stand:  ['....ppp..ppp....', '....ppp..ppp....', '....sss..sss....'],
+  walkA:  ['....ppp..ppp....', '...ppp....ppp...', '...sss....sss...'],
+  walkB:  ['.....pppppp.....', '......pppp......', '......ssss......'],
+  wide:   ['...ppp....ppp...', '..ppp......ppp..', '..sss......sss..'],
+  stepL:  ['...ppp..ppp.....', '..ppp....ppp....', '..sss....sss....'],
+  stepR:  ['.....ppp..ppp...', '....ppp....ppp..', '....sss....sss..'],
+  kickL:  ['..pp.....ppp....', '.ss......ppp....', '.........sss....'],
+  kickR:  ['....ppp.....pp..', '....ppp......ss.', '....sss.........'],
+  moonL:  ['...ppp...ppp....', '..ppp.....pp....', '..sss......ss...'],
+  moonR:  ['....ppp...ppp...', '....pp.....ppp..', '...ss......sss..'],
+  squat:  ['................', '..pppp....pppp..', '..sss......sss..'],
+  jump:   ['...ppp....ppp...', '..ss........ss..', '................'],
+  crossL: ['....ppppppp.....', '.....pp.pp......', '....ss...ss.....'],
+  crossR: ['.....ppppppp....', '......pp.pp.....', '.....ss...ss....'],
+  twistL: ['...ppp..ppp.....', '....ppp..ppp....', '...sss....sss...'],
+  twistR: ['.....ppp..ppp...', '....ppp..ppp....', '....sss....sss..'],
+  spin:   ['......pppp......', '......pppp......', '......ssss......']
+};
+
 const BASE_COLORS = {
   e: '#1a1214',
   m: '#a0524a',
   g: '#111111',
   c: '#f2c14e',
-  s: '#202020'
+  s: '#202020',
+  Q: '#262630',
+  W: '#fff8d6'
 };
 
 export const AVATARS = [
@@ -672,6 +694,613 @@ export const AVATARS = [
   }
 ];
 
+const DANCE_W = 16;
+const DANCE_H = 19;
+
+const ARM_STYLES = {
+  lana: { L: { u: 'k', f: 'k', h: 'k' }, R: { u: 'k', f: 'k', h: 'k' } },
+  'dua-lipa': { L: { u: 'k', f: 'k', h: 'k' }, R: { u: 'k', f: 'k', h: 'k' } },
+  sombr: { L: { u: 'k', f: 'k', h: 'k' }, R: { u: 'k', f: 'k', h: 'k' } },
+  neighbourhood: { L: { u: 't', f: 'k', h: 'k' }, R: { u: 't', f: 'k', h: 'k' } },
+  'tory-lanez': { L: { u: 't', f: 'k', h: 'k' }, R: { u: 't', f: 'k', h: 'k' } },
+  'doja-cat': { L: { u: 't', f: 'k', h: 'k' }, R: { u: 't', f: 'k', h: 'k' } },
+  'tame-impala': { L: { u: 't', f: 'k', h: 'k' }, R: { u: 't', f: 'k', h: 'k' } },
+  travis: { L: { u: 't', f: 'k', h: 'k' }, R: { u: 't', f: 'k', h: 'k' } },
+  'post-malone': { L: { u: 't', f: 'k', h: 'k' }, R: { u: 't', f: 'k', h: 'k' } },
+  'metro-boomin': { L: { u: 't', f: 'k', h: 'k' }, R: { u: 't', f: 'k', h: 'k' } },
+  'martin-garrix': { L: { u: 't', f: 'k', h: 'k' }, R: { u: 't', f: 'k', h: 'k' } },
+  bieber: { L: { u: 't', f: 'A', h: 'k' }, R: { u: 't', f: 'A', h: 'k' } },
+  'tv-girl': { L: { u: 't', f: 't', h: 'k' }, R: { u: 'T', f: 'T', h: 'k' } }
+};
+const DEFAULT_ARMS = { L: { u: 't', f: 't', h: 'k' }, R: { u: 't', f: 't', h: 'k' } };
+
+// Iconic 8-beat choreography for each of the 26 avatars
+const DANCES = {
+  weeknd: {
+    name: 'Moonwalk & Spin',
+    fps: 6.0,
+    frames: [
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'chest', armR: 'back', legs: 'moonL' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: -1, ly: 0, armL: 'chest', armR: 'low', legs: 'moonR' },
+      { hx: -1, hy: 1, tx: -1, ty: 1, lx: -1, ly: 0, armL: 'hat', armR: 'back', legs: 'moonL' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'out', armR: 'chest', legs: 'moonR' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'down', armR: 'down', legs: 'spin', turn: true },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 1, ly: 0, armL: 'chest', armR: 'back', legs: 'moonL', flip: true },
+      { hx: 1, hy: 1, tx: 1, ty: 1, lx: 1, ly: 0, armL: 'hat', armR: 'low', legs: 'moonR', flip: true },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'down', armR: 'down', legs: 'spin', turn: true, flip: true }
+    ]
+  },
+  joji: {
+    name: 'Slow Dancing Sway',
+    fps: 3.6,
+    frames: [
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'chest', armR: 'down', legs: 'stand' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'chest', armR: 'low', legs: 'stepL' },
+      { hx: -1, hy: -1, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'chest', armR: 'wave', legs: 'stepL' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'chest', armR: 'down', legs: 'squat' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'mic', armR: 'down', legs: 'stand', prop: 'micL' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'mic', armR: 'out', legs: 'stepR', prop: 'micL' },
+      { hx: 1, hy: -1, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'down', armR: 'upOut', legs: 'stepR' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'down', armR: 'chest', legs: 'squat' }
+    ]
+  },
+  bieber: {
+    name: 'Pop Two-Step & Pop',
+    fps: 6.0,
+    frames: [
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'hip', legs: 'squat' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: -1, ly: 0, armL: 'upOut', armR: 'chest', legs: 'stepL' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'chest', armR: 'pump', legs: 'crossL' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'point', legs: 'kickR' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'hip', armR: 'pump', legs: 'squat' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 1, ly: 0, armL: 'chest', armR: 'upOut', legs: 'stepR' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'chest', legs: 'crossR' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'point', armR: 'hip', legs: 'kickL' }
+    ]
+  },
+  'chase-atlantic': {
+    name: 'Rock Lean & Hair Whip',
+    fps: 5.5,
+    frames: [
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'mic', armR: 'low', legs: 'wide', prop: 'micL' },
+      { hx: -1, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'mic', armR: 'back', legs: 'squat', prop: 'micL' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'mic', armR: 'out', legs: 'wide', prop: 'micL' },
+      { hx: 0, hy: 1, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'mic', armR: 'upOut', legs: 'stepR', prop: 'micL' },
+      { hx: 1, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'mic', armR: 'back', legs: 'squat', prop: 'micL' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'out', armR: 'mic', legs: 'stepL', prop: 'micR' },
+      { hx: 0, hy: -1, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'upOut', armR: 'mic', legs: 'wide', prop: 'micR' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'low', armR: 'mic', legs: 'squat', prop: 'micR' }
+    ]
+  },
+  neighbourhood: {
+    name: 'Pocket Heel-Rock',
+    fps: 4.5,
+    frames: [
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'hip', legs: 'stand' },
+      { hx: -1, hy: 1, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'low', legs: 'moonL' },
+      { hx: -1, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'hip', legs: 'stand' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'low', armR: 'hip', legs: 'squat' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'hip', legs: 'stand' },
+      { hx: 1, hy: 1, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'low', armR: 'hip', legs: 'moonR' },
+      { hx: 1, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'wave', legs: 'stepR' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'hip', armR: 'hip', legs: 'squat' }
+    ]
+  },
+  'tory-lanez': {
+    name: '80s Synth Bounce',
+    fps: 6.2,
+    frames: [
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'pump', legs: 'squat' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: -1, ly: 0, armL: 'pump', armR: 'chest', legs: 'stepL' },
+      { hx: -1, hy: 1, tx: -1, ty: 1, lx: -1, ly: 0, armL: 'upOut', armR: 'pump', legs: 'squat' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'chest', armR: 'chest', legs: 'walkB' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'pump', legs: 'squat' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 1, ly: 0, armL: 'chest', armR: 'pump', legs: 'stepR' },
+      { hx: 1, hy: 1, tx: 1, ty: 1, lx: 1, ly: 0, armL: 'pump', armR: 'upOut', legs: 'squat' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'wave', armR: 'wave', legs: 'wide' }
+    ]
+  },
+  'doja-cat': {
+    name: 'Say So Cat-Paw Combo',
+    fps: 6.2,
+    frames: [
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'cheek', armR: 'hip', legs: 'stepL' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'cheek', legs: 'stepR' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'pump', legs: 'squat' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'upOut', armR: 'hip', legs: 'kickR' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'cheek', armR: 'cheek', legs: 'crossL' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'wave', legs: 'stepL' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'chest', armR: 'chest', legs: 'squat' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'upOut', legs: 'kickL' }
+    ]
+  },
+  lana: {
+    name: 'Dreamy Waltz & Twirl',
+    fps: 3.8,
+    frames: [
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'wave', armR: 'wave', legs: 'stand' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: -1, ly: 0, armL: 'out', armR: 'wave', legs: 'stepL' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'down', armR: 'down', legs: 'spin', turn: true },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 1, ly: 0, armL: 'wave', armR: 'out', legs: 'stepR', flip: true },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'chest', armR: 'wave', legs: 'squat', flip: true },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 1, ly: 0, armL: 'out', armR: 'upOut', legs: 'stepR', flip: true },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'down', armR: 'down', legs: 'spin', turn: true, flip: true },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'upOut', armR: 'chest', legs: 'stand' }
+    ]
+  },
+  'tame-impala': {
+    name: 'Psychedelic Synth Groove',
+    fps: 4.8,
+    frames: [
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'keys', armR: 'keys', legs: 'wide' },
+      { hx: -1, hy: 1, tx: -1, ty: 1, lx: 0, ly: 0, armL: 'wave', armR: 'keys', legs: 'squat' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'upOut', armR: 'chest', legs: 'stepL' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'keys', armR: 'wave', legs: 'stand' },
+      { hx: 1, hy: 1, tx: 1, ty: 1, lx: 0, ly: 0, armL: 'keys', armR: 'wave', legs: 'squat' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'chest', armR: 'upOut', legs: 'stepR' },
+      { hx: 0, hy: -1, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'wave', armR: 'wave', legs: 'wide' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'keys', armR: 'keys', legs: 'squat' }
+    ]
+  },
+  billie: {
+    name: 'Bad Guy Slouch Stomp',
+    fps: 5.5,
+    frames: [
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'low', armR: 'low', legs: 'wide' },
+      { hx: -1, hy: 1, tx: -1, ty: 1, lx: -1, ly: 0, armL: 'hip', armR: 'low', legs: 'stepL' },
+      { hx: -1, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'wave', armR: 'hip', legs: 'wide' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'low', armR: 'low', legs: 'squat' },
+      { hx: 1, hy: 1, tx: 1, ty: 1, lx: 1, ly: 0, armL: 'low', armR: 'hip', legs: 'stepR' },
+      { hx: 1, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'wave', legs: 'wide' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'chest', armR: 'low', legs: 'crossL' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'low', armR: 'chest', legs: 'squat' }
+    ]
+  },
+  'dua-lipa': {
+    name: 'Disco Point & Spin',
+    fps: 6.4,
+    frames: [
+      { hx: 0, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'point', legs: 'stepL', prop: 'sparkleR' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'hip', armR: 'chest', legs: 'squat' },
+      { hx: 0, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'point', armR: 'hip', legs: 'kickR', prop: 'sparkleL' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'upOut', armR: 'upOut', legs: 'wide' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'hip', legs: 'spin', turn: true },
+      { hx: 0, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'point', legs: 'stepR', flip: true, prop: 'sparkleR' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'hip', legs: 'spin', turn: true, flip: true },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'out', armR: 'out', legs: 'squat' }
+    ]
+  },
+  travis: {
+    name: 'Rage Jump & Headbang',
+    fps: 7.0,
+    frames: [
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'mic', legs: 'squat', prop: 'micR' },
+      { hx: 0, hy: -2, tx: 0, ty: -2, lx: 0, ly: -2, armL: 'upOut', armR: 'up', legs: 'jump', prop: 'micR' },
+      { hx: 0, hy: -1, tx: 0, ty: -1, lx: 0, ly: -1, armL: 'up', armR: 'upOut', legs: 'jump' },
+      { hx: -1, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'out', armR: 'mic', legs: 'wide', prop: 'micR' },
+      { hx: 1, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'upOut', legs: 'squat' },
+      { hx: 0, hy: -2, tx: 0, ty: -2, lx: 0, ly: -2, armL: 'up', armR: 'up', legs: 'jump' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'upOut', armR: 'pump', legs: 'wide' },
+      { hx: 1, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'low', armR: 'mic', legs: 'squat', prop: 'micR' }
+    ]
+  },
+  'don-toliver': {
+    name: 'Floating Wave Glide',
+    fps: 4.8,
+    frames: [
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'wave', armR: 'low', legs: 'wide' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'out', armR: 'wave', legs: 'stepL' },
+      { hx: -1, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'wave', armR: 'out', legs: 'squat' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'upOut', armR: 'wave', legs: 'stand' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'low', armR: 'wave', legs: 'wide' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'wave', armR: 'out', legs: 'stepR' },
+      { hx: 1, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'out', armR: 'wave', legs: 'squat' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'wave', armR: 'upOut', legs: 'stand' }
+    ]
+  },
+  'cigarettes-after-sex': {
+    name: 'Dream-Pop Slow Sway',
+    fps: 3.2,
+    frames: [
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'down', armR: 'keys', legs: 'stand' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'low', armR: 'keys', legs: 'stepL' },
+      { hx: -1, hy: 1, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'down', armR: 'chest', legs: 'stand' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'keys', armR: 'down', legs: 'stand' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'keys', armR: 'low', legs: 'stand' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'chest', armR: 'low', legs: 'stepR' },
+      { hx: 1, hy: 1, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'down', armR: 'down', legs: 'stand' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'down', armR: 'keys', legs: 'stand' }
+    ]
+  },
+  'post-malone': {
+    name: 'Hat-Tip Two-Step',
+    fps: 5.5,
+    frames: [
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'hat', armR: 'out', legs: 'wide' },
+      { hx: -1, hy: 1, tx: -1, ty: 1, lx: -1, ly: 0, armL: 'upOut', armR: 'upOut', legs: 'stepL' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'out', armR: 'hat', legs: 'kickR' },
+      { hx: 1, hy: 1, tx: 1, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'pump', legs: 'squat' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'out', armR: 'out', legs: 'wide' },
+      { hx: 1, hy: 1, tx: 1, ty: 1, lx: 1, ly: 0, armL: 'upOut', armR: 'upOut', legs: 'stepR' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'hat', armR: 'out', legs: 'kickL' },
+      { hx: -1, hy: 1, tx: -1, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'pump', legs: 'squat' }
+    ]
+  },
+  'metro-boomin': {
+    name: '808 Drop & Head Nod',
+    fps: 5.8,
+    frames: [
+      { hx: 0, hy: 1, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'keys', armR: 'keys', legs: 'wide' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'upOut', armR: 'keys', legs: 'wide' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'pump', legs: 'squat' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'out', armR: 'chest', legs: 'stepL' },
+      { hx: 0, hy: 1, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'keys', armR: 'keys', legs: 'wide' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'keys', armR: 'upOut', legs: 'wide' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'pump', legs: 'squat' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'chest', armR: 'out', legs: 'stepR' }
+    ]
+  },
+  sombr: {
+    name: 'Indie Mic-Clutch & Reach',
+    fps: 5.5,
+    frames: [
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'mic', armR: 'low', legs: 'stand', prop: 'micL' },
+      { hx: -1, hy: 1, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'mic', armR: 'out', legs: 'stepL', prop: 'micL' },
+      { hx: 1, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'mic', armR: 'upOut', legs: 'wide', prop: 'micL' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'mic', armR: 'chest', legs: 'squat', prop: 'micL' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'low', armR: 'mic', legs: 'stand', prop: 'micR' },
+      { hx: 1, hy: 1, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'out', armR: 'mic', legs: 'stepR', prop: 'micR' },
+      { hx: -1, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'upOut', armR: 'mic', legs: 'wide', prop: 'micR' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'chest', armR: 'mic', legs: 'squat', prop: 'micR' }
+    ]
+  },
+  ariana: {
+    name: 'Ponytail Whip & Snap',
+    fps: 6.2,
+    frames: [
+      { hx: 0, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'point', legs: 'stepL' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'hip', armR: 'cheek', legs: 'squat' },
+      { hx: 0, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'point', armR: 'hip', legs: 'kickR' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'hip', legs: 'spin', turn: true },
+      { hx: 0, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'upOut', legs: 'stepR', flip: true },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'chest', armR: 'hip', legs: 'squat', flip: true },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'hip', legs: 'spin', turn: true, flip: true },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'wave', armR: 'hip', legs: 'kickL' }
+    ]
+  },
+  drake: {
+    name: 'Hotline Bling Shuffle',
+    fps: 5.5,
+    frames: [
+      { hx: 0, hy: 1, tx: -1, ty: 1, lx: -1, ly: 0, armL: 'pump', armR: 'chest', legs: 'twistL' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: -1, ly: 0, armL: 'hat', armR: 'pump', legs: 'stepL' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'pump', legs: 'squat' },
+      { hx: 1, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'chest', armR: 'point', legs: 'crossR' },
+      { hx: 0, hy: 1, tx: 1, ty: 1, lx: 1, ly: 0, armL: 'chest', armR: 'pump', legs: 'twistR' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 1, ly: 0, armL: 'pump', armR: 'hat', legs: 'stepR' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'pump', legs: 'squat' },
+      { hx: -1, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'point', armR: 'chest', legs: 'crossL' }
+    ]
+  },
+  'charlie-puth': {
+    name: 'Funky Air-Keys & Snap',
+    fps: 6.0,
+    frames: [
+      { hx: -1, hy: 1, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'keys', armR: 'keys', legs: 'stepL' },
+      { hx: 0, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'point', armR: 'keys', legs: 'stand' },
+      { hx: 1, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'keys', armR: 'keys', legs: 'squat' },
+      { hx: 0, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'keys', armR: 'point', legs: 'stepR' },
+      { hx: 1, hy: 1, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'keys', armR: 'keys', legs: 'twistR' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'wave', armR: 'wave', legs: 'wide' },
+      { hx: -1, hy: 1, tx: -1, ty: 1, lx: 0, ly: 0, armL: 'keys', armR: 'keys', legs: 'squat' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'pump', armR: 'point', legs: 'kickL' }
+    ]
+  },
+  nf: {
+    name: 'Timbs Stomp & Cadence',
+    fps: 6.0,
+    frames: [
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'mic', armR: 'pump', legs: 'wide', prop: 'micL' },
+      { hx: -1, hy: 1, tx: -1, ty: 0, lx: -1, ly: 0, armL: 'mic', armR: 'out', legs: 'stepL', prop: 'micL' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'mic', armR: 'upOut', legs: 'wide', prop: 'micL' },
+      { hx: 1, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'mic', armR: 'chest', legs: 'squat', prop: 'micL' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'mic', legs: 'wide', prop: 'micR' },
+      { hx: 1, hy: 1, tx: 1, ty: 0, lx: 1, ly: 0, armL: 'out', armR: 'mic', legs: 'stepR', prop: 'micR' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'upOut', armR: 'mic', legs: 'wide', prop: 'micR' },
+      { hx: -1, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'chest', armR: 'mic', legs: 'squat', prop: 'micR' }
+    ]
+  },
+  esdeekid: {
+    name: 'Shoulder-Dip Shuffle',
+    fps: 6.8,
+    frames: [
+      { hx: -1, hy: 1, tx: -1, ty: 1, lx: 0, ly: 0, armL: 'low', armR: 'pump', legs: 'crossL' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: -1, ly: 0, armL: 'hip', armR: 'wave', legs: 'stepL' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'chest', legs: 'squat' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'wave', armR: 'hip', legs: 'kickR' },
+      { hx: 1, hy: 1, tx: 1, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'low', legs: 'crossR' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 1, ly: 0, armL: 'wave', armR: 'hip', legs: 'stepR' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'chest', armR: 'pump', legs: 'squat' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'wave', legs: 'kickL' }
+    ]
+  },
+  'rauf-faik': {
+    name: 'Coat-Sway Ballad Step',
+    fps: 4.5,
+    frames: [
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'chest', armR: 'low', legs: 'stand' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: -1, ly: 0, armL: 'out', armR: 'chest', legs: 'stepL' },
+      { hx: -1, hy: 1, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'wave', armR: 'down', legs: 'stand' },
+      { hx: 0, hy: 0, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'chest', armR: 'chest', legs: 'squat' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'low', armR: 'chest', legs: 'stand' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 1, ly: 0, armL: 'chest', armR: 'out', legs: 'stepR' },
+      { hx: 1, hy: 1, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'down', armR: 'wave', legs: 'stand' },
+      { hx: 0, hy: 0, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'low', armR: 'low', legs: 'squat' }
+    ]
+  },
+  coldplay: {
+    name: 'Stadium Leap & Windmill',
+    fps: 6.5,
+    frames: [
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'low', armR: 'upOut', legs: 'squat' },
+      { hx: 0, hy: -2, tx: 0, ty: -2, lx: 0, ly: -2, armL: 'upOut', armR: 'upOut', legs: 'jump' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: -1, ly: 0, armL: 'out', armR: 'up', legs: 'stepL' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 1, ly: 0, armL: 'up', armR: 'out', legs: 'stepR' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'upOut', armR: 'low', legs: 'squat' },
+      { hx: 0, hy: -2, tx: 0, ty: -2, lx: 0, ly: -2, armL: 'up', armR: 'up', legs: 'jump' },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'upOut', armR: 'out', legs: 'kickR' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'out', armR: 'upOut', legs: 'kickL' }
+    ]
+  },
+  'tv-girl': {
+    name: 'Retro 60s Twist',
+    fps: 5.5,
+    frames: [
+      { hx: 0, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'pump', armR: 'pump', legs: 'twistL' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'pump', legs: 'squat' },
+      { hx: 0, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'pump', armR: 'pump', legs: 'twistR' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'out', armR: 'hip', legs: 'crossL' },
+      { hx: 0, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'pump', armR: 'pump', legs: 'twistL' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'pump', armR: 'pump', legs: 'squat' },
+      { hx: 0, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'pump', armR: 'pump', legs: 'twistR' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'hip', armR: 'out', legs: 'crossR' }
+    ]
+  },
+  'martin-garrix': {
+    name: 'DJ Headphone Pump & Drop',
+    fps: 7.0,
+    frames: [
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'hat', armR: 'pump', legs: 'wide' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'hat', armR: 'up', legs: 'wide' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'hat', armR: 'pump', legs: 'squat' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'hat', armR: 'upOut', legs: 'wide' },
+      { hx: 0, hy: -2, tx: 0, ty: -2, lx: 0, ly: -2, armL: 'upOut', armR: 'upOut', legs: 'jump' },
+      { hx: 0, hy: -1, tx: 0, ty: -1, lx: 0, ly: -1, armL: 'up', armR: 'up', legs: 'jump' },
+      { hx: -1, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'upOut', armR: 'keys', legs: 'squat' },
+      { hx: 1, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'keys', armR: 'upOut', legs: 'wide' }
+    ]
+  }
+};
+
+export function getAvatarDance(id) {
+  const d = DANCES[id];
+  return d ? d.name : '';
+}
+
+function makeGrid(w = DANCE_W, h = DANCE_H) {
+  return Array.from({ length: h }, () => Array(w).fill('.'));
+}
+
+function putPx(grid, x, y, ch) {
+  if (!ch || ch === '.') return;
+  if (y >= 0 && y < grid.length && x >= 0 && x < grid[0].length) grid[y][x] = ch;
+}
+
+const OVER_HEAD_ARMS = new Set(['mic', 'cheek', 'hat', 'point']);
+
+function paintArmPose(grid, side, pose, tx, ty, arm, prop, phaseLayer) {
+  const sx = side < 0 ? 3 + tx : 12 + tx;
+  const sy = 12 + ty;
+  const dx = side;
+  const { u, f, h } = arm;
+  const isOverHead = OVER_HEAD_ARMS.has(pose);
+  if (phaseLayer === 'back' && pose !== 'back') return;
+  if (phaseLayer === 'body' && (pose === 'back' || isOverHead)) return;
+  if (phaseLayer === 'over' && !isOverHead) return;
+
+  switch (pose) {
+    case 'down':
+      putPx(grid, sx, sy, u);
+      putPx(grid, sx, sy + 1, f);
+      putPx(grid, sx, sy + 2, h);
+      break;
+    case 'low':
+      putPx(grid, sx, sy, u);
+      putPx(grid, sx, sy + 1, u);
+      putPx(grid, sx + dx, sy + 1, f);
+      putPx(grid, sx + dx, sy + 2, h);
+      break;
+    case 'out':
+      putPx(grid, sx, sy, u);
+      putPx(grid, sx + dx, sy, f);
+      putPx(grid, sx + dx * 2, sy, h);
+      break;
+    case 'upOut':
+      putPx(grid, sx, sy, u);
+      putPx(grid, sx + dx, sy, u);
+      putPx(grid, sx + dx, sy - 1, f);
+      putPx(grid, sx + dx * 2, sy - 1, f);
+      putPx(grid, sx + dx * 2, sy - 2, h);
+      break;
+    case 'up':
+      putPx(grid, sx, sy, u);
+      putPx(grid, sx + dx, sy, u);
+      putPx(grid, sx + dx, sy - 1, u);
+      putPx(grid, sx + dx, sy - 2, f);
+      putPx(grid, sx + dx, sy - 3, h);
+      break;
+    case 'point':
+      putPx(grid, sx, sy, u);
+      putPx(grid, sx + dx, sy, u);
+      putPx(grid, sx + dx, sy - 1, f);
+      putPx(grid, sx + dx * 2, sy - 1, f);
+      putPx(grid, sx + dx * 2, sy - 2, f);
+      putPx(grid, sx + dx * 2, sy - 3, h);
+      if ((side < 0 && prop === 'sparkleL') || (side > 0 && prop === 'sparkleR')) {
+        putPx(grid, sx + dx * 2, sy - 4, 'W');
+      }
+      break;
+    case 'hip':
+      putPx(grid, sx, sy, u);
+      putPx(grid, sx, sy + 1, f);
+      putPx(grid, sx + dx, sy + 1, f);
+      putPx(grid, sx, sy + 2, h);
+      break;
+    case 'chest':
+      putPx(grid, sx, sy, u);
+      putPx(grid, sx, sy + 1, f);
+      putPx(grid, sx - dx, sy + 1, f);
+      putPx(grid, sx - dx * 2, sy + 1, h);
+      break;
+    case 'pump':
+      putPx(grid, sx, sy, u);
+      putPx(grid, sx, sy + 1, f);
+      putPx(grid, sx + dx, sy + 1, f);
+      putPx(grid, sx - dx, sy + 1, f);
+      putPx(grid, sx - dx, sy, h);
+      break;
+    case 'wave':
+      putPx(grid, sx, sy, u);
+      putPx(grid, sx + dx, sy, f);
+      putPx(grid, sx + dx * 2, sy, f);
+      putPx(grid, sx + dx * 2, sy - 1, h);
+      break;
+    case 'back':
+      putPx(grid, sx, sy, u);
+      putPx(grid, sx, sy + 1, f);
+      break;
+    case 'keys':
+      putPx(grid, sx, sy, u);
+      putPx(grid, sx, sy + 1, f);
+      putPx(grid, sx, sy + 2, f);
+      putPx(grid, sx - dx, sy + 2, f);
+      putPx(grid, sx - dx * 2, sy + 2, h);
+      break;
+    case 'mic':
+      putPx(grid, sx, sy, u);
+      putPx(grid, sx + dx, sy, u);
+      putPx(grid, sx + dx, sy - 1, u);
+      putPx(grid, sx, sy - 1, f);
+      putPx(grid, sx, sy - 2, f);
+      putPx(grid, sx - dx, sy - 2, f);
+      putPx(grid, sx - dx, sy - 3, h);
+      if ((side < 0 && prop === 'micL') || (side > 0 && prop === 'micR')) {
+        putPx(grid, sx - dx, sy - 4, 'Q');
+      }
+      break;
+    case 'cheek':
+      putPx(grid, sx, sy, u);
+      putPx(grid, sx + dx, sy, u);
+      putPx(grid, sx + dx, sy - 1, f);
+      putPx(grid, sx + dx, sy - 2, f);
+      putPx(grid, sx, sy - 2, f);
+      putPx(grid, sx, sy - 3, h);
+      break;
+    case 'hat':
+      putPx(grid, sx, sy, u);
+      putPx(grid, sx + dx, sy, u);
+      putPx(grid, sx + dx, sy - 1, u);
+      putPx(grid, sx + dx, sy - 2, f);
+      putPx(grid, sx + dx, sy - 3, f);
+      putPx(grid, sx + dx, sy - 4, f);
+      putPx(grid, sx + dx, sy - 5, f);
+      putPx(grid, sx + dx, sy - 6, f);
+      putPx(grid, sx, sy - 6, h);
+      break;
+    default:
+      putPx(grid, sx, sy, u);
+      putPx(grid, sx, sy + 1, f);
+      putPx(grid, sx, sy + 2, h);
+  }
+}
+
+function composeDanceFrame(avatar, headRows, pose) {
+  const {
+    hx = 0, hy = 0,
+    tx = 0, ty = 0,
+    lx = 0, ly = 0,
+    armL = 'down', armR = 'down',
+    legs = 'stand',
+    prop = null,
+    turn = false,
+    flip = false
+  } = pose;
+
+  const grid = makeGrid();
+  const arms = ARM_STYLES[avatar.id] || DEFAULT_ARMS;
+
+  // 1. Legs
+  const legRows = DANCE_LEGS[legs] || DANCE_LEGS.stand;
+  legRows.forEach((row, ry) => {
+    for (let rx = 0; rx < row.length; rx++) putPx(grid, rx + lx, 16 + ly + ry, row[rx]);
+  });
+
+  // 2. Trailing long hair from torso rows 0..3 (moves smoothly between head & torso)
+  const hairX = 2 + Math.round((hx + tx) / 2);
+  const hairY = 11 + ty;
+  for (let ry = 0; ry < 4; ry++) {
+    const row = avatar.torso[ry];
+    for (const rx of [0, 1, 10, 11]) {
+      if (row[rx] === 'h' || row[rx] === 'H') putPx(grid, hairX + rx, hairY + ry, row[rx]);
+    }
+  }
+
+  // 3. Back arms (tucked behind torso)
+  paintArmPose(grid, -1, armL, tx, ty, arms.L, prop, 'back');
+  paintArmPose(grid, 1, armR, tx, ty, arms.R, prop, 'back');
+
+  // 4. Core torso (cols 2..9; bottom hem row 4 keeps wide dresses/sweaters intact)
+  avatar.torso.forEach((row, ry) => {
+    const startCol = ry === 4 ? 0 : 2;
+    const endCol = ry === 4 ? 11 : 9;
+    for (let rx = startCol; rx <= endCol; rx++) {
+      putPx(grid, 2 + tx + rx, 11 + ty + ry, row[rx]);
+    }
+  });
+
+  // 5. Body-level arms
+  paintArmPose(grid, -1, armL, tx, ty, arms.L, prop, 'body');
+  paintArmPose(grid, 1, armR, tx, ty, arms.R, prop, 'body');
+
+  // 6. Head
+  headRows.forEach((row, ry) => {
+    for (let rx = 0; rx < row.length; rx++) putPx(grid, 2 + hx + rx, 2 + hy + ry, row[rx]);
+  });
+
+  // 7. Head-level arms & props (mic, cheek, hat brim, disco point)
+  paintArmPose(grid, -1, armL, tx, ty, arms.L, prop, 'over');
+  paintArmPose(grid, 1, armR, tx, ty, arms.R, prop, 'over');
+
+  // Optional 90-degree mid-spin narrowing
+  let rows = grid.map((r) => r.join(''));
+  if (turn) {
+    rows = rows.map((row) => {
+      const narrow = Array(DANCE_W).fill('.');
+      for (let x = 0; x < DANCE_W; x++) {
+        if (row[x] !== '.') {
+          const nx = Math.round(7.5 + (x - 7.5) * 0.56);
+          if (nx >= 0 && nx < DANCE_W) narrow[nx] = row[x];
+        }
+      }
+      return narrow.join('');
+    });
+  }
+  if (flip) {
+    rows = rows.map((row) => row.split('').reverse().join(''));
+  }
+  return rows;
+}
+
 const BY_ID = new Map(AVATARS.map((a) => [a.id, a]));
 
 export const AVATAR_OUTLINE = '#120a0e';
@@ -698,13 +1327,30 @@ export function matchAvatar(artistNames) {
   return null;
 }
 
-// Rows + colour map for one frame. legs: 'stand' | 'walkA' | 'walkB'
-export function avatarFrames(id, { legs = 'stand', blink = false } = {}) {
+// Rows + colour map for one frame.
+// When dance: true, renders the artist's iconic 8-beat choreography on a 16x19 grid.
+// Otherwise renders the compact 12x17 grid (legs: 'stand' | 'walkA' | 'walkB').
+export function avatarFrames(id, { legs = 'stand', blink = false, dance = false, playing = true, time = 0 } = {}) {
   const avatar = getAvatar(id);
   if (!avatar) return null;
   const head = blink ? avatar.head.map((r) => r.replace(/e/g, 'k')) : avatar.head;
-  const rows = [...head, ...avatar.torso, ...(LEGS[legs] || LEGS.stand)];
   const colors = { ...BASE_COLORS, M: avatar.colors.h, ...avatar.colors };
+
+  if (dance) {
+    const routine = DANCES[avatar.id];
+    let pose;
+    if (!playing || !routine) {
+      const breath = Math.sin(time * 2.2) > 0.6 ? 1 : 0;
+      pose = { hx: 0, hy: breath, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'down', armR: 'down', legs: 'stand' };
+    } else {
+      const idx = Math.floor(Math.max(0, time) * routine.fps) % routine.frames.length;
+      pose = routine.frames[idx];
+    }
+    const rows = composeDanceFrame(avatar, head, pose);
+    return { rows, colors };
+  }
+
+  const rows = [...head, ...avatar.torso, ...(LEGS[legs] || LEGS.stand)];
   return { rows, colors };
 }
 

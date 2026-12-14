@@ -2148,20 +2148,23 @@ export class PixelEngine {
     this.px(x1 + 3, y - 6 + flutter, 3, 2, pal.accent2);
     this.px(x1 + 3, y - 4 + flutter, 2, 1, pal.accent2);
 
-    // Unrounded song position, with a longer stride so the body bounds slowly
-    // and still speeds up when the song moves the cat faster.
+    // Unrounded song position for the cat stride; artist avatars perform their iconic dance in real time.
     const travel = Math.max(0, (x1 - x0) * f);
     const stridePx = 0.7;
     const step = info.playing ? Math.floor(travel / stridePx) % 2 : 0;
     const blink = this.realTime % 4.2 > 4.02;
-    const avatar = info.avatar && avatarFrames(info.avatar, { legs: !info.playing ? 'stand' : step ? 'walkB' : 'walkA', blink });
+    const avatar = info.avatar && avatarFrames(info.avatar, {
+      dance: true,
+      playing: !!info.playing,
+      time: this.realTime,
+      blink
+    });
     if (avatar) {
-      // Walking bobs on the passing step; paused, a slow breathing sway
-      const bob = info.playing ? (step ? 1 : 0) : Math.sin(this.realTime * 2.2) > 0.6 ? 1 : 0;
-      const left = Math.max(1, Math.min(this.W - avatar.rows[0].length - 1, hx - 6));
-      const top = y - avatar.rows.length + bob;
+      const halfW = Math.floor(avatar.rows[0].length / 2);
+      const left = Math.max(1, Math.min(this.W - avatar.rows[0].length - 1, hx - halfW));
+      const top = y - avatar.rows.length;
       this.drawPixelMap(avatar.rows, left, top, avatar.colors, AVATAR_OUTLINE);
-      this.drawMusicNotes(info, left + 9, top + 1);
+      this.drawMusicNotes(info, left + avatar.rows[0].length - 4, top + 2);
       return;
     }
 

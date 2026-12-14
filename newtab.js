@@ -7,7 +7,7 @@ import { fontSupports, renderPixelText } from './src/pixelFont.js';
 import { Spotify, getRedirectUrl } from './src/spotify.js';
 import { VIBES, TIMES, vibeFor, timeOfDay, musicQuery } from './src/music.js';
 import { getLyrics } from './src/lyrics.js';
-import { AVATARS, getAvatar, matchAvatar, paintAvatar, paintCat } from './src/avatars.js';
+import { AVATARS, getAvatar, getAvatarDance, matchAvatar, paintAvatar, paintCat } from './src/avatars.js';
 
 const canvas = document.getElementById('pixel-canvas');
 const engine = new PixelEngine(canvas);
@@ -1540,14 +1540,18 @@ function renderAvatarSpotlight() {
     renderId = previewAvatar.id;
     titleText = previewAvatar.name;
     badgeText = 'PREVIEW';
-    outfitText = previewAvatar.outfit || 'Signature outfit';
+    const dance = getAvatarDance(previewAvatar.id);
+    outfitText = dance ? `${previewAvatar.outfit} · ${dance}` : (previewAvatar.outfit || 'Signature outfit');
   } else if (pick === 'auto') {
     const matchedId = matchAvatar(playingArtists);
     const matched = matchedId && getAvatar(matchedId);
     renderId = matched ? matched.id : null;
     titleText = matched ? `Auto · ${matched.name}` : 'Auto · Pixel Cat';
     badgeText = 'AUTO';
-    outfitText = matched ? (matched.outfit || 'Matched from current song') : 'Follows playing artist (cat fallback)';
+    const dance = matched && getAvatarDance(matched.id);
+    outfitText = matched
+      ? (dance ? `${matched.outfit} · ${dance}` : (matched.outfit || 'Matched from current song'))
+      : 'Follows playing artist (cat fallback)';
   } else if (pick === 'cat') {
     renderId = null;
     titleText = 'Pixel Cat';
@@ -1557,24 +1561,26 @@ function renderAvatarSpotlight() {
     renderId = previewAvatar.id;
     titleText = previewAvatar.name;
     badgeText = '';
-    outfitText = previewAvatar.outfit || 'Signature outfit';
+    const dance = getAvatarDance(previewAvatar.id);
+    outfitText = dance ? `${previewAvatar.outfit} · ${dance}` : (previewAvatar.outfit || 'Signature outfit');
   }
 
   avatarSpotName.textContent = titleText;
   avatarSpotOutfit.textContent = outfitText;
+  avatarSpotOutfit.title = outfitText;
   avatarSpotBadge.textContent = badgeText;
   avatarSpotBadge.hidden = !badgeText;
 
   const ctx = avatarSpotCanvas.getContext('2d');
   ctx.clearRect(0, 0, avatarSpotCanvas.width, avatarSpotCanvas.height);
-  const step = avatarAnimTick % 2 === 1;
-  const blink = avatarAnimTick % 14 === 13;
+  const blink = avatarAnimTick % 24 === 23;
+  const nowSec = performance.now() / 1000;
   if (renderId) {
-    const bob = step ? 1 : 0;
-    paintAvatar(ctx, renderId, 6, 4 + bob, 3, { legs: step ? 'walkB' : 'walkA', blink });
+    paintAvatar(ctx, renderId, 3, 3, 3, { dance: true, playing: true, time: nowSec, blink });
   } else {
+    const step = Math.floor(nowSec * 3.5) % 2 === 1;
     const bob = step ? -2 : 0;
-    paintCat(ctx, 4, 28 + bob, 2, { ...catThemeColors(), step, blink });
+    paintCat(ctx, 7, 31 + bob, 2, { ...catThemeColors(), step, blink });
   }
 }
 
@@ -1590,9 +1596,12 @@ function buildAvatarGrid() {
     btn.type = 'button';
     btn.className = 'avatar-tile';
     btn.dataset.avatar = avatar.id;
-    btn.dataset.search = `${avatar.name} ${avatar.outfit || ''} ${(avatar.match || []).join(' ')}`.toLowerCase();
+    const dance = getAvatarDance(avatar.id);
+    btn.dataset.search = `${avatar.name} ${avatar.outfit || ''} ${dance} ${(avatar.match || []).join(' ')}`.toLowerCase();
     btn.setAttribute('role', 'radio');
-    btn.title = avatar.outfit ? `${avatar.name} — ${avatar.outfit}` : avatar.name;
+    btn.title = avatar.outfit
+      ? `${avatar.name} — ${avatar.outfit}${dance ? ` (${dance})` : ''}`
+      : avatar.name;
 
     const canvas = document.createElement('canvas');
     canvas.width = 42;
@@ -1655,7 +1664,7 @@ setInterval(() => {
   if (!document.body.classList.contains('sidebar-open') || viewSpotify.hidden) return;
   avatarAnimTick++;
   renderAvatarSpotlight();
-}, 280);
+}, 140);
 
 function renderAvatarPicker(s) {
   const pick = s.timelineAvatar === 'cat' || getAvatar(s.timelineAvatar) ? s.timelineAvatar : 'auto';

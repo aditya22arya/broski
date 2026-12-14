@@ -485,7 +485,7 @@ export const ANIMATIONS = [
     uiMuted: '#c9b8a1',
     uiBorder: '#ffb703'
   }),
-  def(40, 5, 'dreamy', 'Skyward Paper Lanterns', 'island', 'jellyfish', 'stars', 'moon', false, {
+  def(40, 5, 'dreamy', 'Skyward Paper Lanterns', 'island', 'lanterns', 'stars', 'moon', false, {
     sky: ['#0b132b', '#1b284f', '#324880', '#5b76b8'],
     ground: ['#1a2445', '#10172e', '#070b1a'],
     accent: '#ffd6e0',

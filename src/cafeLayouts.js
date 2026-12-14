@@ -384,15 +384,17 @@ function drawNamedCafe(sim, pen, style, theme, W, H, t) {
 
   if (style === 'sushi_counter') {
     pen.px(0, 0, W, floorY, '#1c1917');
-    pen.px(0, floorY - 28, W, 28, '#44403c');
-    for (let nx = cx - 70; nx <= cx + 70; nx += 46) {
-      pen.px(nx, floorY - 70, 2, 42, '#e7e5e4');
-      pen.px(nx - 10, floorY - 72, 22, 8, palette.accent);
-      pen.px(nx - 8, floorY - 70, 18, 4, '#1c1917');
+    pen.bevelBox(0, floorY - 30, W, 30, '#44403c', '#78716c', '#1c1917');
+    // Traditional wooden sushi wall plaques & hanging noren curtain rod
+    pen.px(cx - 98, 22, 196, 2, '#92400e');
+    for (let nx = cx - 86; nx <= cx + 54; nx += 36) {
+      pen.bevelBox(nx, 24, 28, 22, palette.accent, '#ffffff', '#7f1d1d', '#090910');
+      pen.px(nx + 6, 30, 16, 3, '#1c1917');
+      pen.px(nx + 9, 36, 10, 3, '#1c1917');
     }
     sim.drawFloor(pen, W, H, floorY, gNear, 'wood');
-    const belt = (t * 28) % 22;
-    pen.px(cx - 108, floorY - 8, 216, 8, '#0f172a');
+    const belt = (t * 28) % 24;
+    pen.bevelBox(cx - 108, floorY - 9, 216, 9, '#0f172a', '#475569', '#020617');
     for (let i = 0; i < 8; i++) {
       const px = cx - 100 + ((i * 26 + belt) % 200);
       const plate = ['#fecdd3', '#bbf7d0', '#fde68a', '#bfdbfe'][i % 4];
@@ -403,19 +405,33 @@ function drawNamedCafe(sim, pen, style, theme, W, H, t) {
     for (let x = 0; x < W; x += 14) {
       pen.px(x, 0, 14, floorY, ((x / 14) | 0) % 2 === 0 ? '#fbcfe8' : '#a5f3fc');
     }
-    pen.bevelBox(cx - 20, floorY - 78, 16, 40, '#fb7185', '#fecdd3', '#9f1239');
-    pen.disc(cx - 12, floorY - 86, 14, '#fde68a');
-    pen.disc(cx - 18, floorY - 96, 10, '#f9a8d4');
-    pen.disc(cx - 8, floorY - 102, 8, '#86efac');
+    pen.bevelBox(0, floorY - 22, W, 22, '#fdf2f8', '#ffffff', '#f9a8d4');
+    // Grounded wall menu sign with framed gelato cone illustration
+    pen.bevelBox(cx - 38, 16, 44, 58, '#fff7ed', '#ffffff', '#f472b6', '#9d174d');
+    for (let r = 0; r < 20; r++) {
+      const cw = Math.max(2, Math.floor((1 - r / 20) * 14));
+      pen.px(cx - 16 - Math.floor(cw / 2), 48 + r, cw, 1, '#d97706');
+    }
+    pen.disc(cx - 18, 43, 7, '#fde68a');
+    pen.disc(cx - 11, 43, 7, '#f9a8d4');
+    pen.disc(cx - 15, 34, 6, '#86efac');
+    // Glass gelato display case resting on floor
+    pen.bevelBox(cx - 98, floorY - 24, 52, 24, '#f8fafc', '#ffffff', '#94a3b8', '#9d174d');
+    pen.px(cx - 94, floorY - 20, 44, 10, '#bae6fd');
     sim.drawFloor(pen, W, H, floorY, gNear, 'checker');
   } else if (style === 'brewery_taproom') {
     pen.px(0, 0, W, floorY, '#7f1d1d');
     for (let y = 8; y < floorY - 8; y += 8) pen.px(0, y, W, 1, rgba('#450a0a', 0.55));
+    // Overhead copper brew pipe connecting tanks
+    pen.px(cx - 112, floorY - 64, 96, 4, '#d97706');
     [-120, -78, -36].forEach((dx, i) => {
-      pen.bevelBox(cx + dx, floorY - 58, 28, 58, '#b45309', '#fdba74', '#78350f', '#09090f');
-      pen.disc(cx + dx + 14, floorY - 36, 8, '#f59e0b');
-      const bubble = 4 + ((t * 16 + i * 7) % 18);
-      pen.px(cx + dx + 12, floorY - 40 - bubble, 2, 2, rgba('#fff', 0.7));
+      pen.px(cx + dx + 4, floorY - 10, 4, 10, '#44403c');
+      pen.px(cx + dx + 20, floorY - 10, 4, 10, '#44403c');
+      pen.bevelBox(cx + dx, floorY - 60, 28, 52, '#b45309', '#fdba74', '#78350f', '#09090f');
+      pen.disc(cx + dx + 14, floorY - 38, 7, '#f59e0b');
+      pen.disc(cx + dx + 14, floorY - 38, 4, '#090910');
+      const bubble = 4 + ((t * 16 + i * 7) % 14);
+      pen.px(cx + dx + 13, floorY - 62 - bubble, 2, 2, rgba('#fff', 0.7));
     });
     sim.drawFloor(pen, W, H, floorY, gNear, 'wood');
   } else if (style === 'riad_courtyard') {
@@ -423,25 +439,31 @@ function drawNamedCafe(sim, pen, style, theme, W, H, t) {
     pen.px(cx - 70, 16, 140, floorY - 16, palette.sky[1]);
     pen.bevelBox(cx - 78, 12, 16, floorY - 12, '#0f766e', '#5eead4', '#134e4a');
     pen.bevelBox(cx + 62, 12, 16, floorY - 12, '#0f766e', '#5eead4', '#134e4a');
+    pen.bevelBox(cx - 78, 12, 156, 10, '#0f766e', '#99f6e4', '#134e4a');
     sim.drawFloor(pen, W, H, floorY, gNear, 'stone');
     const jet = Math.abs(Math.sin(t * 3)) * 16;
-    pen.disc(cx, floorY - 8, 10, '#0e7490');
+    pen.disc(cx, floorY - 6, 12, '#0e7490');
     pen.px(cx - 1, floorY - 18 - jet, 3, 12 + jet, '#67e8f9');
   } else if (style === 'rainforest_canopy') {
     pen.px(0, 0, W, floorY, '#052e16');
     for (let i = 0; i < 8; i++) {
       const lx = 16 + i * 42;
       const sway = Math.round(Math.sin(t * 1.6 + i) * 4);
-      pen.px(lx, 0, 3, floorY - 20, '#166534');
-      pen.disc(lx + sway, 18 + (i % 3) * 16, 10, i % 2 ? '#22c55e' : '#4ade80');
+      pen.px(lx, 0, 4, floorY, '#166534');
+      pen.disc(lx + sway, 18 + (i % 3) * 16, 11, i % 2 ? '#22c55e' : '#4ade80');
     }
-    pen.px(cx - 90, floorY - 36, 180, 4, '#a16207');
+    // Grounded wooden canopy balcony railing with vertical posts
+    pen.px(cx - 90, floorY - 26, 4, 26, '#78350f');
+    pen.px(cx + 86, floorY - 26, 4, 26, '#78350f');
+    pen.px(cx - 90, floorY - 26, 180, 4, '#a16207');
+    pen.px(cx - 90, floorY - 14, 180, 2, '#78350f');
     sim.drawFloor(pen, W, H, floorY, gNear, 'wood');
     const bird = ((t * 22) % (W + 30)) - 15;
     pen.px(bird, 22, 6, 2, palette.accent);
     pen.px(bird + 6, 20, 4, 2, palette.accent2);
   } else if (style === 'art_deco_lounge') {
     pen.px(0, 0, W, floorY, '#18181b');
+    [-124, 116].forEach((px0) => pen.bevelBox(cx + px0, 8, 10, floorY - 8, '#27272a', '#eab308', '#09090b'));
     for (let i = 0; i < 7; i++) {
       const y = 10 + i * 8;
       const inset = i * 10;
@@ -453,11 +475,14 @@ function drawNamedCafe(sim, pen, style, theme, W, H, t) {
   } else if (style === 'pizza_trattoria') {
     pen.px(0, 0, W, floorY, '#7f1d1d');
     for (let x = 0; x < W; x += 12) pen.px(x, 0, 1, floorY, rgba('#fff', 0.08));
-    pen.bevelBox(cx - 130, floorY - 52, 40, 52, '#44403c', '#a8a29e', '#1c1917');
-    pen.px(cx - 122, floorY - 28, 24, 20, '#111');
-    const fh = 8 + Math.abs(Math.sin(t * 8)) * 10;
-    pen.px(cx - 116, floorY - 28 - fh, 6, fh, '#f97316');
-    pen.px(cx - 108, floorY - 24 - fh * 0.6, 5, fh * 0.6, '#fde68a');
+    // Brick wood-fired pizza oven with chimney to ceiling & fire INSIDE the hearth!
+    pen.px(cx - 118, 0, 16, floorY - 56, '#57534e');
+    pen.bevelBox(cx - 134, floorY - 56, 48, 56, '#9a3412', '#fdba74', '#431407', '#090910');
+    pen.px(cx - 124, floorY - 30, 28, 22, '#090910');
+    pen.glow(cx - 110, floorY - 18, 14, '#f97316', 0.35);
+    const fh = 5 + Math.abs(Math.sin(t * 8)) * 6;
+    pen.px(cx - 118, floorY - 10 - fh, 6, fh, '#f97316');
+    pen.px(cx - 109, floorY - 10 - fh * 0.7, 5, fh * 0.7, '#fde68a');
     sim.drawFloor(pen, W, H, floorY, gNear, 'checker');
   } else if (style === 'space_cantina') {
     pen.px(0, 0, W, floorY, '#0f172a');
@@ -473,51 +498,68 @@ function drawNamedCafe(sim, pen, style, theme, W, H, t) {
   } else if (style === 'drive_in') {
     pen.px(0, 0, W, floorY + 6, '#0b1020');
     for (let s = 0; s < 20; s++) pen.px((s * 37) % W, (s * 17) % (floorY - 30), 1, 1, '#fff');
-    pen.bevelBox(cx - 70, 8, 70, 22, palette.accent, '#fff', '#111');
+    // Grounded Neon Drive-In Sign mounted on steel support poles + Outdoor Movie Screen!
+    pen.px(cx - 56, 30, 4, floorY - 30, '#475569');
+    pen.px(cx - 14, 30, 4, floorY - 30, '#475569');
+    pen.bevelBox(cx - 70, 8, 70, 22, palette.accent, '#fff', '#111', '#090910');
     const blink = Math.floor(t * 3) % 2 === 0;
     pen.px(cx - 8, 14, 10, 8, blink ? '#fef08a' : palette.accent2);
+    // Drive-in cinema screen right
+    pen.px(cx + 34, 52, 4, floorY - 52, '#334155');
+    pen.px(cx + 96, 52, 4, floorY - 52, '#334155');
+    pen.bevelBox(cx + 26, 14, 82, 40, '#f8fafc', '#ffffff', '#64748b', '#090910');
+    pen.disc(cx + 67, 34, 10, palette.accent2);
     sim.drawFloor(pen, W, H, floorY, gNear, 'stone');
     [-80, 20, 110].forEach((dx, i) => {
       pen.bevelBox(cx + dx, floorY - 16, 42, 14, i === 1 ? '#be123c' : '#1d4ed8', '#fff', '#090910');
-      pen.disc(cx + dx + 8, floorY + 2, 5, '#111');
-      pen.disc(cx + dx + 32, floorY + 2, 5, '#111');
-      pen.px(cx + dx + 28, floorY - 8, 4, 2, '#fef08a');
+      pen.disc(cx + dx + 8, floorY - 2, 5, '#111');
+      pen.disc(cx + dx + 32, floorY - 2, 5, '#111');
+      pen.px(cx + dx + 28, floorY - 10, 4, 2, '#fef08a');
     });
   } else if (style === 'tea_caravan') {
-    pen.px(0, 0, W, floorY, '#c2410c');
-    for (let x = 0; x < W; x += 16) pen.px(x, 0, 8, floorY - 10, '#b45309');
-    pen.px(0, floorY - 18, W, 18, '#fdba74');
-    for (let dune = 0; dune < W; dune += 4) {
-      const h = 8 + Math.sin(dune * 0.05) * 6;
-      pen.px(dune, floorY - 18 - h, 4, h, '#fbbf24');
+    // Open-air Bedouin desert tent canopy overlooking golden sand dunes
+    pen.px(0, 0, W, floorY, palette.sky[1]);
+    for (let dune = 0; dune < W; dune += 2) {
+      const h = Math.floor(24 + Math.sin(dune * 0.03) * 10);
+      pen.px(dune, floorY - h, 2, h, '#d97706');
     }
-    sim.drawFloor(pen, W, H, floorY, gNear, 'stone');
     const camel = ((t * 10) % (W + 40)) - 20;
-    pen.px(camel, floorY - 28, 16, 6, '#78350f');
-    pen.px(camel + 12, floorY - 36, 4, 10, '#78350f');
+    pen.px(camel, floorY - 28, 14, 6, '#78350f');
+    pen.px(camel + 11, floorY - 35, 3, 9, '#78350f');
+    // Striped woven tent canopy draped across top & poles anchored to floorY
+    for (let x = 0; x < W; x += 16) pen.px(x, 0, 16, 20, ((x / 16) | 0) % 2 === 0 ? '#b45309' : '#7c2d12');
+    pen.px(14, 16, 5, floorY - 16, '#451a03');
+    pen.px(W - 19, 16, 5, floorY - 16, '#451a03');
+    sim.drawFloor(pen, W, H, floorY, gNear, 'stone');
   } else if (style === 'flower_solarium') {
     sim.drawOutsideWindow(pen, 6, 6, W - 12, floorY - 10, theme, t);
     for (let x = 20; x < W; x += 48) pen.px(x, 6, 2, floorY - 10, '#14532d');
+    // Grounded 2-tier wooden planter boxes holding blooming stems so none float!
+    pen.bevelBox(10, floorY - 36, W - 20, 8, '#78350f', '#d97706', '#451a03');
+    pen.bevelBox(10, floorY - 14, W - 20, 14, '#78350f', '#d97706', '#451a03');
     const blooms = ['#fb7185', '#f472b6', '#facc15', '#a78bfa', '#fb923c', '#ffffff'];
     for (let i = 0; i < 18; i++) {
-      const bx = 12 + (i % 9) * 34;
-      const by = floorY - 18 - Math.floor(i / 9) * 22;
+      const bx = 20 + (i % 9) * 38;
+      const base = i < 9 ? floorY - 14 : floorY - 36;
       const sway = Math.round(Math.sin(t * 1.8 + i) * 2);
-      pen.px(bx, by, 1, 16, '#166534');
-      pen.disc(bx + sway, by - 2, 4, blooms[i % blooms.length]);
+      pen.px(bx, base - 16, 2, 16, '#166534');
+      pen.disc(bx + sway, base - 18, 4, blooms[i % blooms.length]);
     }
     sim.drawFloor(pen, W, H, floorY, gNear, 'stone');
   } else if (style === 'wharf_shack') {
     pen.px(0, 0, W, floorY, '#0c4a6e');
     pen.px(0, floorY - 22, W, 22, '#0369a1');
+    // Wooden wall posts & hanging fishing nets draped from overhead beam
+    pen.px(0, 8, W, 4, '#451a03');
     for (let n = 0; n < 6; n++) {
-      const nx = 20 + n * 36;
-      pen.px(nx, floorY - 40, 1, 28, '#e2e8f0');
-      pen.px(nx + 8, floorY - 34, 1, 20, '#e2e8f0');
-      pen.px(nx, floorY - 36, 10, 1,5, rgba('#fff', 0.5));
+      const nx = 20 + n * 44;
+      pen.px(nx, 12, 1, 34, '#e2e8f0');
+      pen.px(nx + 10, 12, 1, 28, '#e2e8f0');
+      pen.px(nx, 24, 11, 2, rgba('#ffffff', 0.5));
     }
     [-40, 30, 100].forEach((dx, i) => {
       const bob = Math.round(Math.sin(t * 2 + i) * 2);
+      pen.px(cx + dx, 12, 1, floorY - 42 + bob, '#cbd5e1');
       pen.disc(cx + dx, floorY - 30 + bob, 5, ['#ef4444', '#facc15', '#22c55e'][i]);
     });
     const gull = ((t * 18) % (W + 20)) - 10;

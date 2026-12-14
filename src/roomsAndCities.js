@@ -506,11 +506,13 @@ export function renderCityScene(pen, theme, W, H, t) {
       pen.px(cx + 38, hy - 96, 4, 62, '#e2e8f0');
       pen.bevelBox(cx + 30, hy - 78, 20, 10, palette.accent, '#ffffff', palette.accent2);
       pen.glow(cx + 40, hy - 74, 18, palette.accent, 0.35);
-      // Traditional Hanok Curved Roofs in Foreground
+      // Traditional Hanok Curved Roofs in Foreground + Cobblestone Street below
       [-120, -40, 60].forEach((dx) => {
         pen.bevelBox(cx + dx, hy - 22, 64, 22, '#f1f5f9', '#ffffff', '#64748b');
         pen.bevelBox(cx + dx - 6, hy - 30, 76, 9, '#1e293b', '#475569', '#090910');
       });
+      pen.px(0, hy, W, H - hy, '#1e293b');
+      for (let y = hy + 8; y < H; y += 10) pen.px(0, y, W, 1, '#334155');
       break;
     }
     case 'city_amsterdam': {

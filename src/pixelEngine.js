@@ -762,15 +762,38 @@ export class PixelEngine {
       }
       case 'arcade': {
         this.drawFarHills(hy, horizonSky, gFar);
+        // Checkered pixel blocks ground
         for (let x = 0; x < W; x += 20) {
           this.pen.bevelBox(x, hy, 19, H - hy, gMid, palette.accent, gNear);
           this.px(x, hy, 19, 3, palette.accent);
         }
-        this.pen.bevelBox(cx - 88, hy - 44, 54, 7, palette.accent2, '#ffffff', gNear, '#090910');
-        this.pen.bevelBox(cx + 38, hy - 56, 60, 7, palette.accent, '#ffffff', gNear, '#090910');
-        const kx = cx - 140;
-        this.pen.bevelBox(kx, hy - 36, 36, 36, gFar, mixHex(gFar, '#ffffff', 0.2), gNear, '#090910');
-        for (let b = 0; b < 36; b += 10) this.px(kx + b, hy - 42, 6, 6, gFar);
+        // Brick & '?' coin platforms with glowing coins
+        [
+          { x: cx - 92, y: hy - 44, w: 60 },
+          { x: cx + 32, y: hy - 58, w: 60 }
+        ].forEach((plat, pi) => {
+          for (let bx = plat.x; bx < plat.x + plat.w; bx += 12) {
+            const isQ = ((bx - plat.x) / 12) % 2 === pi % 2;
+            this.pen.bevelBox(bx, plat.y, 11, 9, isQ ? '#facc15' : palette.accent2, '#ffffff', gNear, '#090910');
+            if (isQ) this.px(bx + 4, plat.y + 3, 3, 3, '#78350f');
+          }
+          // Floating spinning coin above platform
+          const coinW = Math.floor(t * 6 + pi) % 2 === 0 ? 4 : 2;
+          this.px(plat.x + 28 - Math.floor(coinW / 2), plat.y - 11, coinW, 6, '#fde047');
+        });
+        // Classic green warp pipe grounded on right
+        const px0 = cx + 108;
+        this.pen.bevelBox(px0 + 2, hy - 22, 18, 22, '#16a34a', '#86efac', '#14532d', '#090910');
+        this.pen.bevelBox(px0, hy - 28, 22, 6, '#22c55e', '#bbf7d0', '#14532d', '#090910');
+        // Pixel fortress castle left with arched gate & flagpole
+        const kx = cx - 144;
+        this.pen.bevelBox(kx, hy - 38, 40, 38, gFar, mixHex(gFar, '#ffffff', 0.2), gNear, '#090910');
+        this.pen.bevelBox(kx + 10, hy - 52, 20, 14, gFar, mixHex(gFar, '#ffffff', 0.2), gNear, '#090910');
+        for (let b = 0; b < 40; b += 8) this.px(kx + b, hy - 43, 5, 5, gFar);
+        for (let b = 0; b < 20; b += 7) this.px(kx + 10 + b, hy - 56, 4, 4, gFar);
+        this.px(kx + 14, hy - 18, 12, 18, '#090910');
+        this.px(kx + 19, hy - 66, 2, 14, '#e2e8f0');
+        this.px(kx + 21, hy - 66, 8, 5, palette.accent);
         break;
       }
       case 'meadow': {
@@ -794,10 +817,19 @@ export class PixelEngine {
       case 'subway': {
         this.drawFarHills(hy, horizonSky, gFar);
         const by = Math.floor(H * 0.62);
-        this.pen.bevelBox(0, by, W, 9, gMid, palette.accent, gNear);
-        for (let x = 20; x < W; x += 50) {
-          this.pen.bevelBox(x, by + 9, 8, H - by, gNear, gMid, '#05050a');
+        // Steel rail line + wooden sleepers on top of viaduct deck
+        this.px(0, by - 1, W, 1, '#e2e8f0');
+        for (let sx = 0; sx < W; sx += 6) this.px(sx, by, 3, 2, '#292524');
+        this.pen.bevelBox(0, by + 1, W, 9, gMid, palette.accent, gNear, '#05050a');
+        // Arched viaduct piers down to ground/waterline
+        for (let x = 16; x < W; x += 56) {
+          this.pen.bevelBox(x, by + 10, 10, H - by, gNear, gMid, '#05050a');
+          this.px(x - 2, by + 10, 14, 3, gMid);
         }
+        // Trackside signal lamp
+        this.px(cx - 128, by - 16, 2, 16, '#475569');
+        this.pen.bevelBox(cx - 130, by - 22, 6, 8, '#0f172a', '#64748b', '#020617');
+        this.px(cx - 128, by - 20, 2, 2, Math.sin(t * 2) > 0 ? '#22c55e' : '#ef4444');
         this.px(0, H - 16, W, 16, gNear);
         break;
       }
@@ -965,16 +997,33 @@ export class PixelEngine {
       case 'station': {
         this.drawFarHills(hy, horizonSky, gFar);
         const py = Math.floor(H * 0.62);
-        this.px(0, py + 10, W, H - py, gNear);
+        // Track bed, wooden sleepers & gleaming rail at py so train sits solidly on rails
+        this.px(0, py - 1, W, 1, '#e2e8f0');
+        for (let sx = 0; sx < W; sx += 6) this.px(sx, py, 3, 2, '#3b2318');
+        this.px(0, py + 1, W, 4, mixHex(gNear, '#1c1917', 0.4));
+        // Concrete station platform starting flush at py + 4 with yellow safety line
+        this.px(0, py + 4, W, H - py - 4, gNear);
+        this.px(0, py + 4, W, 2, '#facc15');
+        // Platform canopy roof & columns anchored solidly onto platform
         this.pen.bevelBox(cx - 140, py - 54, 280, 6, gMid, '#ffffff', gNear, '#090910');
-        [cx - 110, cx, cx + 110].forEach((px0) => this.px(px0, py - 48, 4, 58, gMid));
+        [cx - 110, cx, cx + 110].forEach((px0) => {
+          this.px(px0, py - 48, 4, 58, gMid);
+          this.px(px0 - 1, py + 8, 6, 3, gFar);
+        });
+        // Hanging station clock & nameplate
         this.pen.glow(cx, py - 37, 13, '#fff8eb', 0.22);
         this.pen.disc(cx, py - 37, 7, '#fff8eb');
         this.px(cx, py - 41, 1, 4, '#111111');
         this.px(cx, py - 37, 4, 1, '#111111');
-        this.pen.bevelBox(cx - 88, py - 7, 34, 5, palette.accent2, '#ffffff', gNear);
-        this.pen.drawPerson(cx - 72, py - 2, { dir: 1, sitting: true, shirt: palette.accent });
-        this.pen.drawPerson(cx + 42, py + 10, { dir: -1, walkPhase: t * 3, shirt: '#f8fafc' });
+        this.pen.bevelBox(cx - 66, py - 46, 36, 7, '#0f172a', palette.accent2, '#020617');
+        this.px(cx - 62, py - 43, 28, 2, '#f8fafc');
+        // Bench & commuters grounded ON the platform (not floating!)
+        this.pen.bevelBox(cx - 92, py + 8, 36, 5, palette.accent2, '#ffffff', gNear, '#090910');
+        this.px(cx - 89, py + 13, 2, 4, '#1c1917');
+        this.px(cx - 61, py + 13, 2, 4, '#1c1917');
+        this.pen.drawPerson(cx - 74, py + 16, { dir: 1, sitting: true, shirt: palette.accent });
+        this.pen.bevelBox(cx - 52, py + 10, 7, 6, '#b45309', '#fdba74', '#78350f', '#090910');
+        this.pen.drawPerson(cx + 42, py + 22, { dir: -1, walkPhase: t * 3, shirt: '#f8fafc' });
         break;
       }
       case 'aquarium': {
@@ -1099,17 +1148,60 @@ export class PixelEngine {
         break;
       }
       case 'train': {
-        const tx = ((t * 72) % (W + 200)) - 150;
-        const ty = Math.floor(H * 0.62) - 10;
-        for (let c = 0; c < 4; c++) {
-          const carX = tx + c * 35;
-          this.pen.bevelBox(carX, ty, 32, 10, palette.ground[2], palette.accent2, '#05050a');
-          for (let w = 3; w < 29; w += 6) {
-            this.px(carX + w, ty + 4, 3, 3, palette.accent);
+        const railY = Math.floor(H * 0.62);
+        const scene = this.theme.scene;
+        // Ground the train on a real bridge/viaduct whenever the scene has no track of its own
+        if (scene !== 'subway' && scene !== 'station') {
+          const deckCol = palette.ground[1];
+          const pierCol = palette.ground[2];
+          const deckBottom = scene === 'island' ? H - 14 : Math.max(hy + 4, railY + 24);
+          // Steel rail + wooden sleepers + stone/steel viaduct deck
+          this.px(0, railY - 1, W, 1, '#e2e8f0');
+          for (let sx = 0; sx < W; sx += 6) this.px(sx, railY, 3, 2, '#292524');
+          this.pen.bevelBox(0, railY + 1, W, 7, deckCol, mixHex(deckCol, '#ffffff', 0.16), pierCol, '#05050a');
+          // Viaduct piers / masonry arches anchored down into the landscape
+          const span = 52;
+          for (let px0 = 14; px0 < W; px0 += span) {
+            this.pen.bevelBox(px0, railY + 8, 9, deckBottom - (railY + 8), pierCol, deckCol, '#05050a');
+            if (scene === 'meadow' || scene === 'sakura' || scene === 'island') {
+              // Curved stone arch spandrels between piers
+              for (let dx = 9; dx < span - 1; dx++) {
+                const u = (dx - (span - 1) / 2) / ((span - 10) / 2);
+                const archH = Math.max(2, Math.floor((1 - Math.sqrt(Math.max(0, 1 - u * u))) * 10));
+                this.px(px0 + dx, railY + 8, 1, archH, deckCol);
+              }
+            }
           }
         }
-        this.pen.glow(tx + 144, ty + 6, 15, '#ffffff', 0.32);
-        this.px(tx + 140, ty + 4, 12, 3, '#ffffff');
+        const tx = ((t * 72) % (W + 220)) - 170;
+        const ty = railY - 12;
+        for (let c = 0; c < 4; c++) {
+          const carX = tx + c * 36;
+          const isLead = c === 3;
+          // Coupler bar between cars
+          if (c > 0) this.px(carX - 4, ty + 7, 4, 2, '#090910');
+          // Bogies & wheels resting on rail
+          this.px(carX + 4, ty + 10, 6, 2, '#090910');
+          this.px(carX + 22, ty + 10, 6, 2, '#090910');
+          // Car body + trim stripe
+          this.pen.bevelBox(carX, ty, isLead ? 35 : 32, 10, palette.ground[2], palette.accent2, '#05050a', '#05050a');
+          this.px(carX + 1, ty + 7, isLead ? 33 : 30, 1, palette.accent2);
+          if (isLead) {
+            // Slanted nose cab + windshield + pantograph
+            this.px(carX + 35, ty + 3, 3, 7, palette.ground[2]);
+            this.px(carX + 37, ty + 6, 2, 4, palette.accent2);
+            this.px(carX + 28, ty + 2, 7, 4, '#bae6fd');
+            this.px(carX + 10, ty - 3, 8, 1, '#94a3b8');
+            this.px(carX + 13, ty - 2, 2, 2, '#94a3b8');
+          }
+          for (let w = 3; w < (isLead ? 24 : 29); w += 6) {
+            this.px(carX + w, ty + 3, 4, 3, palette.accent);
+          }
+        }
+        // Bright train headlight + forward beam cone
+        this.pen.glow(tx + 148, ty + 6, 15, '#ffffff', 0.34);
+        this.pen.lightCone(tx + 162, ty + 2, 3, 12, 10, '#fef9c3', 0.16);
+        this.px(tx + 145, ty + 5, 4, 3, '#ffffff');
         break;
       }
       case 'sailboat': {
@@ -1334,7 +1426,7 @@ export class PixelEngine {
         break;
       }
       case 'ferris': {
-        const fx = cx;
+        const fx = this.theme.scene === 'disneyInterior' ? cx - 98 : cx;
         const fy = hy - 56;
         const r = 40;
         for (let d = 0; d < 56; d++) {
@@ -1374,17 +1466,18 @@ export class PixelEngine {
         break;
       }
       case 'carousel': {
-        const cy = hy - 30;
-        this.pen.glow(cx, cy, 40, palette.accent, 0.25);
-        this.px(cx - 36, cy - 13, 72, 5, palette.accent2);
-        this.px(cx - 39, cy - 8, 78, 5, palette.accent);
-        this.px(cx - 32, cy + 22, 64, 7, palette.ground[2]);
-        this.px(cx - 3, cy - 8, 6, 30, palette.accent2);
+        const cx0 = this.theme.scene === 'disneyInterior' ? cx + 96 : cx;
+        const cy = hy - 28;
+        this.pen.glow(cx0, cy, 40, palette.accent, 0.25);
+        this.px(cx0 - 36, cy - 13, 72, 5, palette.accent2);
+        this.px(cx0 - 39, cy - 8, 78, 5, palette.accent);
+        this.px(cx0 - 32, cy + 20, 64, 8, palette.ground[2]);
+        this.px(cx0 - 3, cy - 8, 6, 28, palette.accent2);
         for (let h = 0; h < 6; h++) {
           const phase = t * 2.2 + (h * Math.PI) / 3;
-          const hx = cx + Math.round(Math.sin(phase) * 26);
+          const hx = cx0 + Math.round(Math.sin(phase) * 26);
           const bob = Math.round(Math.cos(t * 4 + h) * 3);
-          this.px(hx, cy - 3, 2, 25, '#ffd166');
+          this.px(hx, cy - 3, 2, 23, '#ffd166');
           this.px(hx - 3, cy + 8 + bob, 7, 5, h % 2 === 0 ? '#ffffff' : palette.accent);
         }
         break;
@@ -1441,14 +1534,25 @@ export class PixelEngine {
         break;
       }
       case 'balloonCart': {
-        const bx = cx - 44;
-        const by = hy - 22;
+        const bx = this.theme.scene === 'cityScene' ? cx - 72 : cx - 44;
+        const groundY = (this.theme.scene === 'cityScene' && this.theme.cityLayout === 'city_paris') ? hy - 12 : hy;
+        // Grounded wooden vendor cart with striped canopy & spoked wheels
+        this.pen.bevelBox(bx - 12, groundY - 14, 24, 10, '#78350f', '#d97706', '#451a03', '#090910');
+        this.px(bx - 14, groundY - 22, 2, 10, '#d4a373');
+        this.px(bx + 12, groundY - 22, 2, 10, '#d4a373');
+        for (let sx = -15; sx < 15; sx += 5) {
+          this.px(bx + sx, groundY - 26, 5, 4, ((sx + 15) / 5) % 2 === 0 ? palette.accent : '#fff5f8');
+        }
+        this.pen.disc(bx - 7, groundY - 3, 3, '#090910');
+        this.pen.disc(bx + 7, groundY - 3, 3, '#090910');
+        // Balloons tethered to cart canopy
+        const anchorY = groundY - 26;
         const colors = [palette.accent, palette.accent2, '#ffffff', '#ff595e', '#8ac926'];
         for (let i = 0; i < 5; i++) {
           const sway = Math.round(Math.sin(t * 2 + i) * 3);
           const px0 = bx + (i - 2) * 6 + sway;
-          const py0 = by - 22 - (i % 2) * 6;
-          this.px(px0, py0 + 6, 1, 16, '#cbd5e1');
+          const py0 = anchorY - 18 - (i % 2) * 6;
+          this.px(px0, py0 + 5, 1, anchorY - (py0 + 5), '#cbd5e1');
           this.pen.disc(px0, py0 + 2, 4, colors[i]);
           this.px(px0 - 1, py0, 2, 2, '#ffffff');
         }
@@ -1495,15 +1599,26 @@ export class PixelEngine {
       }
       case 'fountain': {
         const fy = hy - 3;
-        this.pen.bevelBox(cx - 22, fy - 5, 44, 8, palette.ground[2], '#ffffff', '#090910');
+        if (this.theme.scene === 'island') {
+          // Floating stone terrace island supporting the fountain so it never floats in empty sky
+          this.pen.bevelBox(cx - 34, fy + 1, 68, 5, palette.accent, '#ffffff', palette.ground[1], '#090910');
+          this.px(cx - 28, fy + 6, 56, 7, palette.ground[1]);
+          this.px(cx - 18, fy + 13, 36, 7, palette.ground[2]);
+        } else if (this.theme.water) {
+          // Stone plaza plinth in water
+          this.pen.bevelBox(cx - 28, fy + 1, 56, 4, palette.ground[1], '#cbd5e1', '#090910');
+        }
+        this.pen.bevelBox(cx - 22, fy - 5, 44, 7, palette.ground[2], '#ffffff', '#090910', '#090910');
+        this.px(cx - 18, fy - 4, 36, 2, palette.accent2);
         this.px(cx - 6, fy - 19, 12, 14, palette.ground[1]);
+        this.pen.bevelBox(cx - 10, fy - 21, 20, 3, palette.ground[2], '#ffffff', '#090910');
         this.pen.glow(cx, fy - 19, 18, palette.accent, 0.25);
         for (let d = 0; d < 20; d++) {
           const prog = (t * 1.5 + d * 0.14) % 1;
           const dir = d % 2 === 0 ? 1 : -1;
           const dx = Math.round(dir * prog * (13 + (d % 4) * 5));
           const dy = Math.round(-Math.sin(prog * Math.PI) * 28);
-          this.px(cx + dx, fy - 19 + dy, 2, 2, d % 3 === 0 ? '#ffffff' : palette.accent);
+          this.px(cx + dx, fy - 21 + dy, 2, 2, d % 3 === 0 ? '#ffffff' : palette.accent);
         }
         break;
       }
@@ -1758,18 +1873,12 @@ export class PixelEngine {
         this.px(x - 3, y + flap, 3, 1, '#14141c');
         this.px(x + 2, y + flap, 3, 1, '#14141c');
       }
-      if (scene === 'mountains' || scene === 'arctic' || scene === 'village') {
-        const p = (t * 0.07 + (id % 5) * 0.08) % 1;
-        const cx = 24 + p * (W - 48);
-        const cy = hy - 30 - Math.sin(p * Math.PI) * 12;
-        this.px(24, hy - 30, W - 48, 1, rgba('#ffffff', 0.28));
-        this.pen.bevelBox(cx, cy, 8, 5, palette.accent, '#ffffff', '#090910');
-      }
-      if (scene === 'desert') {
+      if (scene === 'desert' && !this.theme.water) {
         const tx = ((t * 20 + id * 11) % (W + 36)) - 18;
-        const hop = Math.round(Math.abs(Math.sin(t * 5)) * 3);
-        this.px(tx, hy - 6 - hop, 6, 3, palette.ground[1]);
-        this.px(tx + 5, hy - 8 - hop, 3, 2, palette.ground[2]);
+        const hop = Math.round(Math.abs(Math.sin(t * 5)) * 2);
+        this.px(tx, hy - 3 - hop, 5, 2, palette.ground[2]);
+        this.px(tx + 4, hy - 5 - hop, 2, 2, palette.ground[2]);
+        this.px(tx - 2, hy - 4 - hop, 2, 1, palette.ground[2]);
       }
       return;
     }
@@ -1800,7 +1909,7 @@ export class PixelEngine {
       }
     }
 
-    if (scene === 'city' || scene === 'cybergrid' || scene === 'paris' || scene === 'station') {
+    if ((scene === 'city' && !this.theme.water) || scene === 'cybergrid') {
       for (let c = 0; c < 5; c++) {
         const dir = (c + id) % 2 === 0 ? 1 : -1;
         const raw = (t * (34 + c * 7) + c * 64) % (W + 48);

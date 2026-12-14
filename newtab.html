@@ -94,6 +94,7 @@
     <div class="sidebar-tabs" role="tablist" aria-label="Sidebar">
       <button id="tab-scenes" class="sidebar-tab active" type="button" role="tab" aria-selected="true" aria-controls="view-scenes">Scenes</button>
       <button id="tab-settings" class="sidebar-tab" type="button" role="tab" aria-selected="false" aria-controls="view-settings">Settings</button>
+      <button id="tab-spotify" class="sidebar-tab" type="button" role="tab" aria-selected="false" aria-controls="view-spotify">Spotify</button>
     </div>
 
     <div id="view-scenes" class="sidebar-view" role="tabpanel">
@@ -276,11 +277,12 @@
         <button class="mini-btn" type="button" data-toggle="pixelCursor">On</button>
       </div>
     </section>
+    </div>
 
-
-    <!-- Music: Spotify auto-music -->
-    <section class="sidebar-section">
-      <div class="section-head">
+    <div id="view-spotify" class="sidebar-view hidden" role="tabpanel" hidden>
+    <!-- Deck 1: Spotify Player, Search & Volume -->
+    <section class="sidebar-section spotify-card">
+      <div class="section-head spotify-card-head">
         <h2>Music &middot; Spotify</h2>
         <button id="btn-spotify-connect" class="mini-btn accent" type="button">Connect</button>
       </div>
@@ -294,9 +296,63 @@
         </ol>
         <input id="spotify-client-id" class="world-search" type="text" placeholder="Spotify Client ID" spellcheck="false" autocomplete="off" />
       </div>
+      <form id="music-search-form" class="music-search retro-search-box" autocomplete="off">
+        <span class="retro-prompt" aria-hidden="true">&gt;</span>
+        <input id="music-search" class="world-search" type="text" placeholder="Search Spotify songs or playlists..." spellcheck="false" />
+      </form>
+      <div id="music-results" class="music-results"></div>
+      <div class="setting-row retro-volume-row">
+        <span class="setting-label">Volume</span>
+        <input id="music-volume" class="speed-slider volume-slider" type="range" min="0" max="100" step="1" value="50" aria-label="Spotify volume" />
+        <span id="music-volume-value" class="setting-value volume-value">&mdash;</span>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Play on</span>
+        <select id="music-device" class="setting-select device-select" aria-label="Spotify device to play on">
+          <option value="">Looking for devices...</option>
+        </select>
+        <button id="btn-device-refresh" class="mini-btn" type="button" title="Refresh device list">&#8635;</button>
+      </div>
+      <div id="no-device-help" class="no-device-help" hidden>
+        <span>Spotify isn't ready as a player yet. Music plays through the Spotify app.</span>
+        <a id="btn-open-app" class="mini-btn accent" href="spotify:">Open Spotify app</a>
+        <button id="btn-open-webplayer" class="mini-btn" type="button">Use Web Player instead</button>
+        <span id="device-wait" class="device-wait"></span>
+      </div>
+      <div id="music-status" class="music-status" aria-live="polite"></div>
+    </section>
+
+    <!-- Deck 2: Scene Music Sync -->
+    <section class="sidebar-section spotify-card">
+      <div class="section-head spotify-card-head">
+        <h2>Scene Sync</h2>
+      </div>
       <div class="setting-row">
         <span class="setting-label">Auto music</span>
         <button class="mini-btn" type="button" data-toggle="music">Off</button>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Change music</span>
+        <select id="music-switch" class="setting-select" aria-label="When to change music">
+          <option value="vibe">When vibe or time changes</option>
+          <option value="time">Only when time of day changes</option>
+          <option value="manual">Only when I ask</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Vibe now</span>
+        <span id="music-vibe" class="setting-value">&mdash;</span>
+      </div>
+      <div class="setting-row music-actions">
+        <button id="btn-music-now" class="mini-btn" type="button" title="Play music for this scene now">Play for this scene</button>
+        <button id="btn-music-pin" class="mini-btn" type="button" title="Always use the playlist that's playing now for this vibe">Pin current playlist</button>
+      </div>
+    </section>
+
+    <!-- Deck 3: Lyrics & Timeline Avatar -->
+    <section class="sidebar-section spotify-card">
+      <div class="section-head spotify-card-head">
+        <h2>Lyrics &amp; Walker</h2>
       </div>
       <div class="setting-row">
         <span class="setting-label">Lyrics in scene</span>
@@ -355,45 +411,6 @@
         <div id="avatar-grid" class="avatar-grid" role="radiogroup" aria-label="Choose a timeline artist avatar"></div>
         <div id="avatar-empty" class="avatar-empty" hidden>No matching artist</div>
       </div>
-      <div class="setting-row">
-        <span class="setting-label">Change music</span>
-        <select id="music-switch" class="setting-select" aria-label="When to change music">
-          <option value="vibe">When vibe or time changes</option>
-          <option value="time">Only when time of day changes</option>
-          <option value="manual">Only when I ask</option>
-        </select>
-      </div>
-      <div class="setting-row">
-        <span class="setting-label">Vibe now</span>
-        <span id="music-vibe" class="setting-value">&mdash;</span>
-      </div>
-      <div class="setting-row music-actions">
-        <button id="btn-music-now" class="mini-btn" type="button" title="Play music for this scene now">Play for this scene</button>
-        <button id="btn-music-pin" class="mini-btn" type="button" title="Always use the playlist that's playing now for this vibe">Pin current playlist</button>
-      </div>
-      <div class="setting-row">
-        <span class="setting-label">Play on</span>
-        <select id="music-device" class="setting-select device-select" aria-label="Spotify device to play on">
-          <option value="">Looking for devices...</option>
-        </select>
-        <button id="btn-device-refresh" class="mini-btn" type="button" title="Refresh device list">&#8635;</button>
-      </div>
-      <div id="no-device-help" class="no-device-help" hidden>
-        <span>Spotify isn't ready as a player yet. Music plays through the Spotify app.</span>
-        <a id="btn-open-app" class="mini-btn accent" href="spotify:">Open Spotify app</a>
-        <button id="btn-open-webplayer" class="mini-btn" type="button">Use Web Player instead</button>
-        <span id="device-wait" class="device-wait"></span>
-      </div>
-      <div id="music-status" class="music-status" aria-live="polite"></div>
-      <div class="setting-row">
-        <span class="setting-label">Volume</span>
-        <input id="music-volume" class="speed-slider volume-slider" type="range" min="0" max="100" step="1" value="50" aria-label="Spotify volume" />
-        <span id="music-volume-value" class="setting-value volume-value">&mdash;</span>
-      </div>
-      <form id="music-search-form" class="music-search" autocomplete="off">
-        <input id="music-search" class="world-search" type="text" placeholder="Search Spotify songs or playlists..." spellcheck="false" />
-      </form>
-      <div id="music-results" class="music-results"></div>
     </section>
     </div>
   </aside>

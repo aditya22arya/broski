@@ -1,3 +1,5 @@
+import { mixHex } from './pixelHelpers.js';
+
 // Chibi pixel avatars that walk the song progress trail.
 // Every avatar is 12 px wide: a 9-row head, a 5-row torso and 3 rows of legs (17 rows total).
 // Map keys: k skin, h hair, H hair accent, e eyes, m mouth, M facial hair, g glasses,
@@ -732,49 +734,72 @@ export function paintAvatar(ctx, id, x, y, scale = 1, frame = {}) {
   });
 }
 
-// Draw the timeline pixel cat onto a 2D context for UI previews
-export function paintCat(ctx, x, y, scale = 2, { step = false, blink = false, accent = '#ff8da1', accent2 = '#ffd180', fur = '#fff0f3', outline = '#120a0e' } = {}) {
-  const faceTop = blink ? 'ffffffffff' : 'fwyffwyfff';
-  const faceLow = blink ? 'ffffffffff' : 'fyyffyyfff';
-  const rows = step
-    ? [
-        'ffff.......f......f.',
-        'f..f......fef....fef',
-        'f.........ffffffffff',
-        `ff........${faceTop}`,
-        `ff........${faceLow}`,
-        'ff........ffffnffff.',
-        'ssssfffffcccffmfff..',
-        '.fffffffffffffffff..',
-        '..ffffbbbbbbffffff..',
-        '.....pp....pp.......'
-      ]
-    : [
-        'ffff.......f......f.',
-        'f..f......fef....fef',
-        'f.........ffffffffff',
-        `ff........${faceTop}`,
-        `ff........${faceLow}`,
-        'ff........ffffnffff.',
-        'ssssfffffcccffmfff..',
-        '.fffffffffffffffff..',
-        '..ffffbbbbbbffffff..',
-        '...fff......ffff....',
-        '...fff......ffff....',
-        '....pp.......pp.....'
-      ];
+const CAT_POSES = {
+  stand: [
+    '..........f.....f.',
+    '.........fef...fef',
+    '.bf.......fffffff.',
+    'ff.......fffffffff',
+    'ff.......fwyfffwyf',
+    '.ff......fyyfnfyyf',
+    '..ssffffffrffmffr.',
+    '..fffffffffccgccf.',
+    '..ffffbbbbbbbffff.',
+    '...fffff....ffff..',
+    '...fff.......fff..',
+    '...ppp.......ppp..'
+  ],
+  stretch: [
+    '..........f.....f.',
+    '.........fef...fef',
+    '..........fffffff.',
+    '.........fffffffff',
+    '.........fwyfffwyf',
+    '.bsss....fyyfnfyyf',
+    '..sfffffffrffmffr.',
+    '...ffffffffccgccf.',
+    '..ffffbbbbbbffff..',
+    '.fff..........fff.',
+    'ppp............ppp'
+  ],
+  tuck: [
+    '..........f.....f.',
+    '.........fef...fef',
+    '.bf.......fffffff.',
+    'ff.......fffffffff',
+    'ff.......fwyfffwyf',
+    '.ff......fyyfnfyyf',
+    '..ssffffffrffmffr.',
+    '..fffffffffccgccf.',
+    '...fffbbbbbbffff..',
+    '....pp......pp....'
+  ]
+};
+
+export function catFrames({ pose = 'stand', blink = false, accent = '#ff8da1', accent2 = '#ffd180', fur = '#fff0f3', outline = '#120a0e' } = {}) {
+  const base = CAT_POSES[pose] || CAT_POSES.stand;
+  const rows = blink ? base.map((r, i) => (i === 4 ? r.replace(/[wy]/g, 'f') : r)) : base;
   const colors = {
     f: fur,
-    s: '#c8b8c4',
+    s: mixHex(fur, outline, 0.28),
     e: accent,
     w: '#ffffff',
     y: outline,
     n: accent,
+    r: mixHex(fur, accent, 0.45),
     c: accent2,
+    g: mixHex(accent2, '#ffffff', 0.5),
     m: outline,
-    b: '#ffffff',
+    b: mixHex(fur, '#ffffff', 0.6),
     p: accent
   };
+  return { rows, colors };
+}
+
+// Draw the timeline pixel cat onto a 2D context for UI previews
+export function paintCat(ctx, x, y, scale = 2, { step = false, blink = false, accent = '#ff8da1', accent2 = '#ffd180', fur = '#fff0f3', outline = '#120a0e' } = {}) {
+  const pose = step ? 'tuck' : 'stand';
+  const { rows, colors } = catFrames({ pose, blink, accent, accent2, fur, outline });
   const filled = new Set();
   rows.forEach((row, ry) => {
     for (let rx = 0; rx < row.length; rx++) if (colors[row[rx]]) filled.add(`${rx},${ry}`);
@@ -795,4 +820,8 @@ export function paintCat(ctx, x, y, scale = 2, { step = false, blink = false, ac
       }
     }
   });
+  // Whiskers along the curved cheek
+  ctx.fillStyle = outline;
+  ctx.fillRect(x + 19 * scale, y + 4 * scale, scale, scale);
+  ctx.fillRect(x + 18 * scale, y + 6 * scale, scale, scale);
 }

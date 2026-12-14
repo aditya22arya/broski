@@ -4,7 +4,7 @@ import { CafeSimulation } from './cafeLayouts.js';
 import { fontSupports, renderPixelText } from './pixelFont.js';
 import { renderDisneyInterior, renderStadiumInterior } from './interiors.js';
 import { renderRoomScene, renderCityScene, renderFairExtra } from './roomsAndCities.js';
-import { AVATAR_OUTLINE, avatarFrames } from './avatars.js';
+import { AVATAR_OUTLINE, avatarFrames, catFrames } from './avatars.js';
 import { renderCurrents } from './currentsScene.js';
 
 export const LYRIC_STYLES = ['neon', 'chalk', 'scoreboard', 'banner', 'reflection', 'screen', 'marquee', 'splitflap', 'lantern', 'subtitle', 'holo'];
@@ -2166,69 +2166,16 @@ export class PixelEngine {
     }
 
     const by = y - 1 - (info.playing && step ? 2 : 0);
-    const faceTop = blink ? 'ffffffffff' : 'fwyffwyfff';
-    const faceLow = blink ? 'ffffffffff' : 'fyyffyyfff';
-    const stand = [
-      'ffff.......f......f.',
-      'f..f......fef....fef',
-      'f.........ffffffffff',
-      `ff........${faceTop}`,
-      `ff........${faceLow}`,
-      'ff........ffffnffff.',
-      'ssssfffffcccffmfff..',
-      '.fffffffffffffffff..',
-      '..ffffbbbbbbffffff..',
-      '...fff......ffff....',
-      '...fff......ffff....',
-      '....pp.......pp.....'
-    ];
-    // Hind paws back, fore paws forward, tail straight out behind.
-    const stretch = [
-      '...........f......f.',
-      '..........fef....fef',
-      '..........ffffffffff',
-      `..........${faceTop}`,
-      `..........${faceLow}`,
-      'ssss......ffffnffff.',
-      'ssssfffffcccffmfff..',
-      '.fffffffffffffffff..',
-      '..fff.........fff...',
-      'fff.............ff..',
-      'ppp.............ppp.'
-    ];
-    // Airborne: tail curls up and the legs fold under the belly.
-    const tuck = [
-      'ffff.......f......f.',
-      'f..f......fef....fef',
-      'f.........ffffffffff',
-      `ff........${faceTop}`,
-      `ff........${faceLow}`,
-      'ff........ffffnffff.',
-      'ssssfffffcccffmfff..',
-      '.fffffffffffffffff..',
-      '..ffffbbbbbbffffff..',
-      '.....pp....pp.......'
-    ];
-    const rows = !info.playing ? stand : (step ? tuck : stretch);
+    const pose = !info.playing ? 'stand' : (step ? 'tuck' : 'stretch');
     const outline = pal.ground[pal.ground.length - 1];
     const fur = pal.uiText;
-    const left = Math.max(1, Math.min(this.W - rows[0].length - 1, hx - 14));
-    const top = by - rows.length + 1;
-    this.drawPixelMap(rows, left, top, {
-      f: fur,
-      s: mixHex(fur, outline, 0.32),
-      e: pal.accent,
-      w: '#ffffff',
-      y: outline,
-      n: pal.accent,
-      c: pal.accent2,
-      m: outline,
-      b: mixHex(fur, '#ffffff', 0.55),
-      p: pal.accent
-    }, outline);
-    this.px(left + 20, top + 4, 2, 1, outline);
-    this.px(left + 20, top + 6, 2, 1, outline);
-    this.drawMusicNotes(info, left + 16, by - rows.length + 2);
+    const cat = catFrames({ pose, blink, accent: pal.accent, accent2: pal.accent2, fur, outline });
+    const left = Math.max(1, Math.min(this.W - cat.rows[0].length - 1, hx - 13));
+    const top = by - cat.rows.length + 1;
+    this.drawPixelMap(cat.rows, left, top, cat.colors, outline);
+    this.px(left + 19, top + 4, 1, 1, outline);
+    this.px(left + 18, top + 6, 1, 1, outline);
+    this.drawMusicNotes(info, left + 15, by - cat.rows.length + 2);
   }
 
   // Floating music notes rising from the walker

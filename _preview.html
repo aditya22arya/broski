@@ -1,0 +1,21 @@
+<!doctype html>
+<html><body style="margin:0;background:#000">
+<canvas id="c" style="width:100vw;height:56.25vw;image-rendering:pixelated"></canvas>
+<script type="module">
+import { PixelPen } from './src/pixelHelpers.js';
+import { renderCurrents } from './src/currentsScene.js';
+const c = document.getElementById('c');
+c.width = 384; c.height = 216;
+const ctx = c.getContext('2d');
+const pen = new PixelPen(ctx);
+let t = 0, frames = 0, t0 = performance.now();
+function tick() {
+  t += 1 / 60;
+  renderCurrents(pen, {}, 384, 216, t);
+  frames++;
+  window.__ms = (performance.now() - t0) / frames;
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body></html>

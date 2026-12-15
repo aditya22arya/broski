@@ -778,6 +778,31 @@ export const AVATARS = [
       '.kttTTTTttk.',
       '..pppppppp..'
     ]
+  },
+  {
+    id: 'daft-punk',
+    name: 'Daft Punk',
+    outfit: 'Gold robot helmet & black YSL suit',
+    match: ['daft punk', 'draft punk', 'thomas bangalter', 'guy-manuel'],
+    colors: { k: '#d8dee9', a: '#eab308', A: '#fef08a', g: '#0d0f14', c: '#ff3864', m: '#38bdf8', H: '#cbd5e1', t: '#141418', T: '#f8fafc', p: '#111216', s: '#0d0e12' },
+    head: [
+      '...aaaaaa...',
+      '..aAAaaaaa..',
+      '.aAAaaaaaaa.',
+      '.agggggggga.',
+      '.agccmmccga.',
+      '.agggggggga.',
+      '.aaaaaaaaaa.',
+      '..aaaaaaaa..',
+      '...aaaaaa...'
+    ],
+    torso: [
+      '..ttTTTTtt..',
+      '.tttTttTttt.',
+      '.tttTttTttt.',
+      '.HttTTTTttH.',
+      '..pppppppp..'
+    ]
   }
 ];
 
@@ -797,11 +822,12 @@ const ARM_STYLES = {
   'metro-boomin': { L: { u: 't', f: 'k', h: 'k' }, R: { u: 't', f: 'k', h: 'k' } },
   'martin-garrix': { L: { u: 't', f: 'k', h: 'k' }, R: { u: 't', f: 'k', h: 'k' } },
   bieber: { L: { u: 't', f: 'A', h: 'k' }, R: { u: 't', f: 'A', h: 'k' } },
-  'tv-girl': { L: { u: 't', f: 't', h: 'k' }, R: { u: 'T', f: 'T', h: 'k' } }
+  'tv-girl': { L: { u: 't', f: 't', h: 'k' }, R: { u: 'T', f: 'T', h: 'k' } },
+  'daft-punk': { L: { u: 't', f: 't', h: 'H' }, R: { u: 't', f: 't', h: 'H' } }
 };
 const DEFAULT_ARMS = { L: { u: 't', f: 't', h: 'k' }, R: { u: 't', f: 't', h: 'k' } };
 
-// Iconic 8-beat choreography for each of the 29 avatars
+// Iconic 8-beat choreography for each of the 30 avatars
 const DANCES = {
   weeknd: {
     name: 'Moonwalk & Spin',
@@ -1207,6 +1233,20 @@ const DANCES = {
       { hx: 1, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'out', armR: 'mic', legs: 'stepR', prop: 'micR' },
       { hx: -1, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'point', armR: 'mic', legs: 'squat', prop: 'micR' },
       { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'upOut', armR: 'mic', legs: 'wide', prop: 'micR' }
+    ]
+  },
+  'daft-punk': {
+    name: 'Around The World Groove',
+    fps: 6.2,
+    frames: [
+      { hx: -1, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'keys', armR: 'out', legs: 'stepL' },
+      { hx: 1, hy: 0, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'out', armR: 'keys', legs: 'squat' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'upOut', armR: 'chest', legs: 'stepR' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'chest', armR: 'upOut', legs: 'wide' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'down', armR: 'down', legs: 'spin', turn: true },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 0, ly: 0, armL: 'keys', armR: 'point', legs: 'stepR', prop: 'sparkleR' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: 0, ly: 0, armL: 'point', armR: 'keys', legs: 'stepL', prop: 'sparkleL' },
+      { hx: 0, hy: 1, tx: 0, ty: 1, lx: 0, ly: 0, armL: 'keys', armR: 'keys', legs: 'squat' }
     ]
   }
 };

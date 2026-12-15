@@ -42,9 +42,9 @@ A Manifest V3 Brave (and Chromium) New Tab & toolbar extension featuring **261 p
   - **Pin current playlist**: Lock your currently playing Spotify playlist/album to the active vibe.
 - **In-Scene Synced Lyrics**: Fetches time-synced karaoke lyrics from [LRCLIB](https://lrclib.net) (no extra API key required; automatically transliterates Hindi Devanagari lyrics into Hinglish) and renders them directly inside the pixel scene in 11 styles:
   - `Fits the scene` (auto), `Random each scene`, `Neon sign`, `Chalkboard`, `Scoreboard`, `Plane banner`, `On the water`, `Retro TV`, `Bulb marquee`, `Split-flap board`, `Paper lantern`, `Film subtitles`, and `Hologram`.
-- **Interactive Song Trail & 29 Artist Avatars**:
+- **Interactive Song Trail & 30 Artist Avatars**:
   - Click anywhere along the bottom song progress trail to seek to that point in the track.
-  - Choose who walks/dances along the trail: **Auto** (automatically matches the playing artist across **29 custom pixel avatars** with signature outfits and dances, falling back to the **Pixel Cat**), **Pixel Cat**, or search and pick any avatar manually with a live animated spotlight preview.
+  - Choose who walks/dances along the trail: **Auto** (automatically matches the playing artist across **30 custom pixel avatars** with signature outfits and dances, falling back to the **Pixel Cat**), **Pixel Cat**, or search and pick any avatar manually with a live animated spotlight preview.
 
 ---
 

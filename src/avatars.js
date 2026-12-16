@@ -828,6 +828,31 @@ export const AVATARS = [
       '.HttTTTTttH.',
       '..pppppppp..'
     ]
+  },
+  {
+    id: 'michael-jackson',
+    name: 'Michael Jackson',
+    outfit: 'Fedora, sequin jacket & white glove',
+    match: ['michael jackson', 'michael jacson', 'mj'],
+    colors: { k: '#c4a574', h: '#1a120e', m: '#8d5344', a: '#141414', A: '#3a3a42', t: '#1c1c22', T: '#d8d8e0', H: '#f7f7f7', p: '#121214', s: '#0c0c0e' },
+    head: [
+      '...aaaaaa...',
+      '..aaaaaaaa..',
+      '.aaaAAAAaaa.',
+      'aaaaaaaaaaaa',
+      '.hhkkkkkkhh.',
+      '.hkekkkkekh.',
+      '..hkkkkkkh..',
+      '..kkmmmmkk..',
+      '...kkkkkk...'
+    ],
+    torso: [
+      '..ttTtTttt..',
+      '.tttTtTtttt.',
+      '.ttTtTtTttt.',
+      '.kttttttttH.',
+      '..pppppppp..'
+    ]
   }
 ];
 
@@ -849,11 +874,12 @@ const ARM_STYLES = {
   bieber: { L: { u: 't', f: 'A', h: 'k' }, R: { u: 't', f: 'A', h: 'k' } },
   'tv-girl': { L: { u: 't', f: 't', h: 'k' }, R: { u: 'T', f: 'T', h: 'k' } },
   'daft-punk': { L: { u: 't', f: 't', h: 'H' }, R: { u: 't', f: 't', h: 'H' } },
-  'daft-punk-silver': { L: { u: 't', f: 't', h: 'H' }, R: { u: 't', f: 't', h: 'H' } }
+  'daft-punk-silver': { L: { u: 't', f: 't', h: 'H' }, R: { u: 't', f: 't', h: 'H' } },
+  'michael-jackson': { L: { u: 't', f: 't', h: 'k' }, R: { u: 't', f: 'H', h: 'H' } }
 };
 const DEFAULT_ARMS = { L: { u: 't', f: 't', h: 'k' }, R: { u: 't', f: 't', h: 'k' } };
 
-// Iconic 8-beat choreography for each of the 31 avatars
+// Iconic 8-beat choreography for each of the 32 avatars
 const DANCES = {
   weeknd: {
     name: 'Moonwalk & Spin',
@@ -1273,6 +1299,20 @@ const DANCES = {
       { hx: 1, hy: 0, tx: 1, ty: 0, lx: 1, ly: 0, armL: 'back', armR: 'chest', legs: 'moonL', flip: true },
       { hx: 1, hy: 1, tx: 1, ty: 1, lx: 1, ly: 0, armL: 'low', armR: 'point', legs: 'moonR', flip: true },
       { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'chest', armR: 'out', legs: 'moonL', flip: true }
+    ]
+  },
+  'michael-jackson': {
+    name: 'Billie Jean Moonwalk',
+    fps: 6.0,
+    frames: [
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'back', armR: 'out', legs: 'moonL' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: -1, ly: 0, armL: 'low', armR: 'chest', legs: 'moonR' },
+      { hx: -1, hy: 1, tx: -1, ty: 1, lx: -1, ly: 0, armL: 'back', armR: 'point', legs: 'moonL' },
+      { hx: -1, hy: 0, tx: -1, ty: 0, lx: -1, ly: 0, armL: 'low', armR: 'hat', legs: 'moonR' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'down', armR: 'out', legs: 'spin', turn: true },
+      { hx: 1, hy: 0, tx: 1, ty: 0, lx: 1, ly: 0, armL: 'back', armR: 'out', legs: 'moonR' },
+      { hx: 1, hy: 1, tx: 1, ty: 1, lx: 1, ly: 0, armL: 'low', armR: 'point', legs: 'moonL' },
+      { hx: 0, hy: 0, tx: 0, ty: 0, lx: 0, ly: 0, armL: 'chest', armR: 'hat', legs: 'moonR' }
     ]
   }
 };

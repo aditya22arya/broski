@@ -8,9 +8,173 @@ import { Spotify, getRedirectUrl } from './src/spotify.js';
 import { VIBES, TIMES, vibeFor, timeOfDay, musicQuery } from './src/music.js';
 import { getLyrics } from './src/lyrics.js';
 import { AVATARS, getAvatar, getAvatarDance, matchAvatar, paintAvatar, paintCat } from './src/avatars.js';
+import { TabEcosystem } from './src/tabEcosystem.js';
+import { PixelCompanion, PETS } from './src/companion.js';
+import { computeSkyLighting, fetchWeather, geocodeCity, getBrowserPosition } from './src/weatherSync.js';
 
 const canvas = document.getElementById('pixel-canvas');
+const tabEcoPopover = document.getElementById('tab-eco-popover');
+const tabEcoFav = document.getElementById('tab-eco-fav');
+const tabEcoTitle = document.getElementById('tab-eco-title');
+const tabEcoDomain = document.getElementById('tab-eco-domain');
+const tabEcoJump = document.getElementById('tab-eco-jump');
+const tabEcoClose = document.getElementById('tab-eco-close');
+const tabEcoCount = document.getElementById('tab-eco-count');
+const companionSelect = document.getElementById('companion-select');
+const btnCompanionAdd = document.getElementById('btn-companion-add');
+const companionChipsEl = document.getElementById('companion-chips');
+const btnCompanionHat = document.getElementById('btn-companion-hat');
+const weatherCityForm = document.getElementById('weather-city-form');
+const weatherCityInput = document.getElementById('weather-city-input');
+const btnWeatherGps = document.getElementById('btn-weather-gps');
+const weatherStatusEl = document.getElementById('weather-status');
 const engine = new PixelEngine(canvas);
+const tabEcosystem = new TabEcosystem();
+const companion = new PixelCompanion();
+engine.setTabEcosystem(tabEcosystem);
+engine.setCompanion(companion);
+
+// Populate Companion selector with dedicated pixel pets (no avatars needed)
+if (companionSelect) {
+  companionSelect.innerHTML = '';
+  PETS.forEach((pet) => {
+    const opt = document.createElement('option');
+    opt.value = pet.id;
+    opt.textContent = pet.name;
+    companionSelect.appendChild(opt);
+  });
+}
+
+function resolveCompanions(s) {
+  if (Array.isArray(s.companions)) {
+    return s.companions.filter((id) => PETS.some((p) => p.id === id));
+  }
+  if (s.companion && s.companion !== 'off' && PETS.some((p) => p.id === s.companion)) {
+    return [s.companion];
+  }
+  return ['cat'];
+}
+
+function renderCompanionChips(list) {
+  if (!companionChipsEl) return;
+  companionChipsEl.innerHTML = '';
+  if (!list.length) {
+    const empty = document.createElement('span');
+    empty.className = 'setting-value';
+    empty.textContent = 'No pets active — pick one above & click + Add';
+    companionChipsEl.appendChild(empty);
+    return;
+  }
+  list.forEach((id, idx) => {
+    const pet = PETS.find((p) => p.id === id);
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'companion-chip';
+    chip.title = `Remove ${pet ? pet.name : id}`;
+    chip.innerHTML = `<span>${pet ? pet.name : id}</span><span class="companion-chip-x">&times;</span>`;
+    chip.addEventListener('click', async () => {
+      const next = [...list];
+      next.splice(idx, 1);
+      currentSettings = await saveSettings({ companions: next });
+      applyDisplaySettings(currentSettings);
+    });
+    companionChipsEl.appendChild(chip);
+  });
+}
+
+let activePopoverTab = null;
+function hideTabPopover() {
+  activePopoverTab = null;
+  if (tabEcoPopover) tabEcoPopover.hidden = true;
+}
+
+async function showTabPopover(tab, clientX, clientY) {
+  if (!tabEcoPopover || !tab) return;
+  let info = tab;
+  if (typeof chrome !== 'undefined' && chrome.tabs?.get && tab.id) {
+    try {
+      info = (await chrome.tabs.get(tab.id)) || tab;
+    } catch {
+      info = tab;
+    }
+  }
+  activePopoverTab = info;
+  const rawUrl = info.url || info.pendingUrl || '';
+  let domain = '';
+  try {
+    domain = rawUrl ? new URL(rawUrl).hostname.replace(/^www\./, '') : '';
+  } catch {
+    domain = rawUrl;
+  }
+  let title = (info.title || '').trim();
+  if (!title) {
+    if (rawUrl.startsWith('chrome://newtab') || rawUrl.startsWith('brave://newtab')) title = 'New Tab';
+    else if (domain) title = domain;
+    else title = 'Brave Tab';
+  }
+  tabEcoTitle.textContent = title;
+  if (!domain && typeof chrome !== 'undefined' && chrome.permissions?.contains) {
+    chrome.permissions.contains({ permissions: ['tabs'] }, (granted) => {
+      if (!granted && activePopoverTab?.id === info.id) {
+        tabEcoDomain.textContent = 'Reload extension in brave://extensions for tab names';
+      }
+    });
+  }
+  tabEcoDomain.textContent = domain || (info.active ? 'Current tab' : 'Brave Tab');
+  tabEcoFav.src = info.favIconUrl || (rawUrl ? getFaviconUrl(rawUrl) : '') || '';
+  tabEcoFav.hidden = !tabEcoFav.src;
+
+  const px = Math.max(150, Math.min(window.innerWidth - 150, clientX));
+  const py = Math.max(70, Math.min(window.innerHeight - 20, clientY));
+  tabEcoPopover.style.left = `${px}px`;
+  tabEcoPopover.style.top = `${py}px`;
+  tabEcoPopover.hidden = false;
+}
+
+tabEcosystem.onChange = (tabs) => {
+  if (tabEcoCount) {
+    tabEcoCount.textContent = currentSettings?.tabEcosystem ? `${tabs.length} tabs` : 'Off';
+  }
+};
+
+tabEcoJump?.addEventListener('click', async () => {
+  if (activePopoverTab?.id) {
+    await tabEcosystem.focusTab(activePopoverTab.id);
+    hideTabPopover();
+  }
+});
+
+tabEcoClose?.addEventListener('click', async () => {
+  if (activePopoverTab?.id) {
+    await tabEcosystem.closeTab(activePopoverTab.id);
+    hideTabPopover();
+  }
+});
+
+async function syncWeatherDisplay(s) {
+  if (!s.weatherSync) {
+    engine.setWeatherOverride(null);
+    if (weatherStatusEl) weatherStatusEl.textContent = 'Off — set a city or click GPS to sync live sky & weather.';
+    return;
+  }
+  if (!Number.isFinite(s.weatherLat) || !Number.isFinite(s.weatherLon)) {
+    engine.setWeatherOverride(null);
+    if (weatherStatusEl) weatherStatusEl.textContent = 'Enter a city or click GPS to start.';
+    return;
+  }
+  try {
+    const w = await fetchWeather(s.weatherLat, s.weatherLon, { locationLabel: s.weatherCity || '' });
+    const lighting = computeSkyLighting(w.sunrise, w.sunset);
+    engine.setWeatherOverride({ fx: w.fx, lighting });
+    if (weatherStatusEl) {
+      const temp = w.tempC !== null ? `${w.tempC}°C · ` : '';
+      const place = s.weatherCity || w.locationLabel || '';
+      weatherStatusEl.textContent = `${place ? `${place}: ` : ''}${temp}${w.label} · ${lighting.phase}`;
+    }
+  } catch (err) {
+    if (weatherStatusEl) weatherStatusEl.textContent = err?.message || 'Could not load weather.';
+  }
+}
 const spotify = new Spotify();
 
 const sidebarToggle = document.getElementById('sidebar-toggle');
@@ -371,6 +535,23 @@ function applyDisplaySettings(s) {
   musicSwitchSelect.value = s.musicSwitch;
   if (document.activeElement !== spotifyClientInput) spotifyClientInput.value = s.spotifyClientId || '';
   renderMusicUi();
+
+  tabEcosystem.setEnabled(s.tabEcosystem);
+  if (tabEcoCount) tabEcoCount.textContent = s.tabEcosystem ? `${tabEcosystem.tabs.length} tabs` : 'Off';
+  const activePets = resolveCompanions(s);
+  companion.setPets(activePets);
+  companion.setHatMode(s.companionHat || 'auto');
+  renderCompanionChips(activePets);
+  if (btnCompanionAdd) btnCompanionAdd.disabled = activePets.length >= 6;
+  if (btnCompanionHat) {
+    const hatOn = (s.companionHat || 'auto') !== 'none';
+    btnCompanionHat.textContent = hatOn ? 'Auto' : 'Off';
+    btnCompanionHat.classList.toggle('active', hatOn);
+  }
+  if (weatherCityInput && document.activeElement !== weatherCityInput) {
+    weatherCityInput.value = s.weatherCity || '';
+  }
+  syncWeatherDisplay(s);
 }
 
 // ---------- Spotify auto-music ----------
@@ -764,6 +945,9 @@ async function toggleSetting(key) {
   if (key === 'music' && currentSettings.music) {
     if (!spotify.connected) setMusicStatus('Connect Spotify first.', true);
     else updateMusic(true);
+  }
+  if (key === 'weatherSync' && currentSettings.weatherSync && !Number.isFinite(currentSettings.weatherLat)) {
+    btnWeatherGps?.click();
   }
 }
 
@@ -1266,14 +1450,65 @@ sidebarClose.addEventListener('click', () => setSidebarOpen(false));
 leftArrowBar.addEventListener('click', () => setLeftSidebarOpen(true));
 leftSidebarClose.addEventListener('click', () => setLeftSidebarOpen(false));
 
+let draggingMusicTrail = false;
+let musicTrailJustDragged = false;
+
+canvas.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0) return;
+  const rightOpen = document.body.classList.contains('sidebar-open');
+  const leftOpen = document.body.classList.contains('left-sidebar-open');
+  if (rightOpen || leftOpen || !playerSync) return;
+  const p = engine.screenToScene(e.clientX, e.clientY, window.innerWidth, window.innerHeight);
+  const seekTo = engine.musicTrailHit(p.x, p.y);
+  if (seekTo !== null) {
+    draggingMusicTrail = true;
+    musicTrailJustDragged = false;
+    canvas.setPointerCapture?.(e.pointerId);
+    playerSync.progressMs = seekTo * playerSync.durationMs;
+    playerSync.at = performance.now();
+    canvas.style.cursor = 'ew-resize';
+    e.preventDefault();
+  }
+});
+
+window.addEventListener('pointerup', (e) => {
+  if (!draggingMusicTrail) return;
+  draggingMusicTrail = false;
+  musicTrailJustDragged = true;
+  canvas.releasePointerCapture?.(e.pointerId);
+  canvas.style.cursor = '';
+  if (playerSync) {
+    spotify.seek(playerSync.progressMs).catch((err) => setMusicStatus(err.message, true));
+  }
+});
+
+window.addEventListener('pointercancel', () => {
+  draggingMusicTrail = false;
+});
+
 canvas.addEventListener('click', (e) => {
+  if (musicTrailJustDragged) {
+    musicTrailJustDragged = false;
+    return;
+  }
   const rightOpen = document.body.classList.contains('sidebar-open');
   const leftOpen = document.body.classList.contains('left-sidebar-open');
   if (rightOpen) setSidebarOpen(false);
   if (leftOpen) setLeftSidebarOpen(false);
-  if (rightOpen || leftOpen || !currentSettings?.clickFx) return;
+  if (rightOpen || leftOpen) {
+    hideTabPopover();
+    return;
+  }
   const p = engine.screenToScene(e.clientX, e.clientY, window.innerWidth, window.innerHeight);
-  // Clicking the song trail at the bottom jumps to that point in the song
+  // 1. Clicking a living tab entity (lantern, boat, firefly, drone) opens its tab card
+  const hitTab = tabEcosystem.enabled ? tabEcosystem.hitTest(p.x, p.y) : null;
+  if (hitTab) {
+    showTabPopover(hitTab.tab, e.clientX, e.clientY);
+    return;
+  }
+  hideTabPopover();
+
+  // 2. Clicking the song trail at the bottom jumps to that point in the song
   const seekTo = engine.musicTrailHit(p.x, p.y);
   if (seekTo !== null && playerSync) {
     const ms = seekTo * playerSync.durationMs;
@@ -1282,12 +1517,42 @@ canvas.addEventListener('click', (e) => {
     spotify.seek(ms).catch((err) => setMusicStatus(err.message, true));
     return;
   }
+
+  if (!currentSettings?.clickFx) return;
+  // 3. Clicking the lower half drops a treat for the pixel companion
+  if (p.y > engine.H * 0.55 && companion.mode !== 'off') {
+    companion.dropTreat(p.x, p.y, engine.W);
+  }
   engine.interact(p.x, p.y);
 });
 
-// Pointer drives parallax and the night lantern
+// Pointer drives parallax, music timeline scrubbing, night lantern, and tab ecosystem hover highlights
 window.addEventListener('pointermove', (e) => {
   engine.setPointer(e.clientX / window.innerWidth, e.clientY / window.innerHeight, true);
+  const p = engine.screenToScene(e.clientX, e.clientY, window.innerWidth, window.innerHeight);
+  if (draggingMusicTrail && playerSync) {
+    const frac = engine.musicTrailFraction(p.x);
+    playerSync.progressMs = frac * playerSync.durationMs;
+    playerSync.at = performance.now();
+    canvas.style.cursor = 'ew-resize';
+    return;
+  }
+  const overTrail = playerSync && engine.musicTrailHit(p.x, p.y) !== null;
+  if (overTrail) {
+    canvas.style.cursor = 'ew-resize';
+    if (tabEcosystem.hoveredTabId !== null) tabEcosystem.hoveredTabId = null;
+    return;
+  }
+  if (tabEcosystem.enabled) {
+    const hit = tabEcosystem.hitTest(p.x, p.y);
+    tabEcosystem.hoveredTabId = hit ? hit.tab.id : null;
+    canvas.style.cursor = hit ? 'pointer' : '';
+  } else if (tabEcosystem.hoveredTabId !== null) {
+    tabEcosystem.hoveredTabId = null;
+    canvas.style.cursor = '';
+  } else {
+    canvas.style.cursor = '';
+  }
 });
 document.addEventListener('pointerleave', () => engine.setPointer(0.5, 0.5, false));
 document.documentElement.addEventListener('mouseleave', () => engine.setPointer(0.5, 0.5, false));
@@ -1438,6 +1703,61 @@ rotatePoolSelect.addEventListener('change', async () => {
 });
 
 toggleButtons.forEach((btn) => btn.addEventListener('click', () => toggleSetting(btn.dataset.toggle)));
+
+btnCompanionAdd?.addEventListener('click', async () => {
+  const id = companionSelect?.value;
+  if (!id) return;
+  const list = resolveCompanions(currentSettings || {});
+  if (list.length >= 6) return;
+  currentSettings = await saveSettings({ companions: [...list, id] });
+  applyDisplaySettings(currentSettings);
+});
+
+btnCompanionHat?.addEventListener('click', async () => {
+  const next = (currentSettings?.companionHat || 'auto') === 'none' ? 'auto' : 'none';
+  currentSettings = await saveSettings({ companionHat: next });
+  applyDisplaySettings(currentSettings);
+});
+
+weatherCityForm?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const q = weatherCityInput?.value.trim();
+  if (!q) return;
+  if (weatherStatusEl) weatherStatusEl.textContent = `Searching "${q}"...`;
+  try {
+    const results = await geocodeCity(q);
+    if (!results.length) {
+      if (weatherStatusEl) weatherStatusEl.textContent = `No city found for "${q}".`;
+      return;
+    }
+    const top = results[0];
+    currentSettings = await saveSettings({
+      weatherSync: true,
+      weatherLat: top.lat,
+      weatherLon: top.lon,
+      weatherCity: top.label
+    });
+    applyDisplaySettings(currentSettings);
+  } catch (err) {
+    if (weatherStatusEl) weatherStatusEl.textContent = err?.message || 'City search failed.';
+  }
+});
+
+btnWeatherGps?.addEventListener('click', async () => {
+  if (weatherStatusEl) weatherStatusEl.textContent = 'Getting location...';
+  try {
+    const pos = await getBrowserPosition();
+    currentSettings = await saveSettings({
+      weatherSync: true,
+      weatherLat: pos.lat,
+      weatherLon: pos.lon,
+      weatherCity: 'My Location'
+    });
+    applyDisplaySettings(currentSettings);
+  } catch (err) {
+    if (weatherStatusEl) weatherStatusEl.textContent = err?.message || 'Could not get GPS location.';
+  }
+});
 
 btnSpotifyConnect.addEventListener('click', async () => {
   try {

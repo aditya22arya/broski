@@ -70,6 +70,11 @@ export class PixelEngine {
     this.notes = [];
     this.noteTimer = 0;
 
+    // Optional live additions: real-time weather/sky, tab ecosystem, and interactive companion
+    this.weatherOverride = null; // { fx, lighting } | null
+    this.tabEcosystem = null;
+    this.companion = null;
+
     this.resize();
   }
 
@@ -1662,10 +1667,11 @@ export class PixelEngine {
     });
   }
 
-  drawFx() {
-    const { fx, palette, scene } = this.theme;
+  drawFx(overrideFx = null) {
+    const { palette, scene } = this.theme;
+    const fx = overrideFx || this.theme.fx;
     // Indoor rooms & cafes keep weather outside their windows
-    if ((scene === 'cafeInterior' || scene === 'roomScene') && (fx === 'rain' || fx === 'snow')) return;
+    if ((scene === 'cafeInterior' || scene === 'roomScene') && (fx === 'rain' || fx === 'snow' || fx === 'lightning')) return;
 
     const W = this.W;
     const H = this.H;
@@ -1959,8 +1965,29 @@ export class PixelEngine {
       this.withOffset(near, () => this.drawSprite());
     }
     this.withOffset(mid, () => this.drawEnvironmentLife('ground'));
-    this.withOffset(near, () => this.drawFx());
+    this.withOffset(near, () => {
+      this.drawFx();
+      if (this.weatherOverride?.fx && this.weatherOverride.fx !== this.theme.fx) {
+        this.drawFx(this.weatherOverride.fx);
+        if (this.weatherOverride.fx === 'lightning' && this.theme.fx !== 'rain') {
+          this.drawFx('rain');
+        }
+      }
+    });
+    if (this.weatherOverride?.lighting) {
+      const { tintColor, tintAlpha, brightness } = this.weatherOverride.lighting;
+      if (brightness < 0.99) {
+        this.bctx.fillStyle = rgba('#040816', Math.min(0.42, (1 - brightness) * 1.15));
+        this.bctx.fillRect(0, 0, this.W, this.H);
+      }
+      if (tintAlpha > 0.01) {
+        this.bctx.fillStyle = rgba(tintColor, tintAlpha);
+        this.bctx.fillRect(0, 0, this.W, this.H);
+      }
+    }
+    if (this.tabEcosystem) this.tabEcosystem.draw(this);
     this.drawInteractions();
+    if (this.companion) this.companion.draw(this);
     this.drawMusicTrail();
     this.drawLyrics();
     this.drawCursorLight();
@@ -2133,6 +2160,8 @@ export class PixelEngine {
     this.par.y += (ty - this.par.y) * k;
     const lt = this.lightOn && this.pointer.active ? 1 : 0;
     this.lightLevel += (lt - this.lightLevel) * Math.min(1, dt * 5);
+
+    if (this.companion) this.companion.update(dt, this);
   }
 
   drawInteractions() {
@@ -2205,6 +2234,18 @@ export class PixelEngine {
     });
   }
 
+  setWeatherOverride(override) {
+    this.weatherOverride = override || null;
+  }
+
+  setTabEcosystem(eco) {
+    this.tabEcosystem = eco || null;
+  }
+
+  setCompanion(comp) {
+    this.companion = comp || null;
+  }
+
   // ---------- Song progress trail ----------
   setMusicProgress(fn) {
     this.musicProgress = fn;
@@ -2215,14 +2256,20 @@ export class PixelEngine {
     return { x0: m + 8, x1: this.W - m - 10, y: this.H - m - 3 };
   }
 
+  // Fraction 0..1 along the progress trail for any scene X
+  musicTrailFraction(x) {
+    const { x0, x1 } = this.trailGeometry();
+    return Math.min(1, Math.max(0, (x - x0) / (x1 - x0)));
+  }
+
   // Fraction 0..1 if a scene point hits the progress trail, otherwise null
   musicTrailHit(x, y) {
     const info = this.musicProgress && this.musicProgress();
     if (!info) return null;
     const { x0, x1, y: ty } = this.trailGeometry();
-    // Include the walker standing on the trail, not only the path pixels
-    if (y < ty - 20 || y > ty + 5 || x < x0 - 8 || x > x1 + 8) return null;
-    return Math.min(1, Math.max(0, (x - x0) / (x1 - x0)));
+    // Only match clicks/drags directly on the music timeline strip
+    if (y < ty - 4 || y > ty + 4 || x < x0 - 4 || x > x1 + 4) return null;
+    return this.musicTrailFraction(x);
   }
 
   drawMusicTrail() {

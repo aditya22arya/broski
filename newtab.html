@@ -78,6 +78,19 @@
     </div>
   </div>
 
+  <!-- Living Tab Ecosystem popover (appears when clicking/hovering a tab entity in the scene) -->
+  <div id="tab-eco-popover" class="tab-eco-popover" hidden>
+    <img id="tab-eco-fav" class="tab-eco-fav" alt="" />
+    <div class="tab-eco-meta">
+      <div id="tab-eco-title" class="tab-eco-title"></div>
+      <div id="tab-eco-domain" class="tab-eco-domain"></div>
+    </div>
+    <div class="tab-eco-actions">
+      <button id="tab-eco-jump" class="mini-btn accent" type="button">Go</button>
+      <button id="tab-eco-close" class="mini-btn" type="button" title="Close tab">&times;</button>
+    </div>
+  </div>
+
   <!-- Collapsible Sidebar (closed by default) -->
   <aside id="sidebar" class="sidebar" aria-hidden="true">
     <div class="sidebar-header">
@@ -276,6 +289,44 @@
         <span class="setting-label">Pixel mouse cursor</span>
         <button class="mini-btn" type="button" data-toggle="pixelCursor">On</button>
       </div>
+    </section>
+
+    <!-- Living World: Tab Ecosystem & Pixel Companion -->
+    <section class="sidebar-section">
+      <div class="section-head">
+        <h2>Living World</h2>
+        <span id="tab-eco-count" class="setting-value"></span>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Open tabs in scene</span>
+        <button class="mini-btn" type="button" data-toggle="tabEcosystem">On</button>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">Add pixel pet</span>
+        <div class="setting-controls">
+          <select id="companion-select" class="setting-select" aria-label="Pixel companion"></select>
+          <button id="btn-companion-add" class="mini-btn accent" type="button">+ Add</button>
+        </div>
+      </div>
+      <div id="companion-chips" class="companion-chips"></div>
+      <div class="setting-row">
+        <span class="setting-label">Seasonal hats</span>
+        <button id="btn-companion-hat" class="mini-btn" type="button">Auto</button>
+      </div>
+    </section>
+
+    <!-- Live Sky & Weather Sync (Open-Meteo) -->
+    <section class="sidebar-section">
+      <div class="section-head">
+        <h2>Live Sky &amp; Weather</h2>
+        <button class="mini-btn" type="button" data-toggle="weatherSync">Off</button>
+      </div>
+      <form id="weather-city-form" class="add-site-form" autocomplete="off">
+        <input id="weather-city-input" type="text" placeholder="City (e.g. Tokyo, Mumbai)" aria-label="Weather city" />
+        <button class="mini-btn accent" type="submit">Set</button>
+        <button id="btn-weather-gps" class="mini-btn" type="button" title="Use my current location">GPS</button>
+      </form>
+      <div id="weather-status" class="music-status" aria-live="polite"></div>
     </section>
     </div>
 

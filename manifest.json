@@ -9,7 +9,8 @@
     "history",
     "bookmarks",
     "favicon",
-    "identity"
+    "identity",
+    "tabs"
   ],
   "chrome_url_overrides": {
     "newtab": "newtab.html"
@@ -31,6 +32,8 @@
   "host_permissions": [
     "https://api.spotify.com/*",
     "https://accounts.spotify.com/*",
-    "https://lrclib.net/*"
+    "https://lrclib.net/*",
+    "https://api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*"
   ]
 }

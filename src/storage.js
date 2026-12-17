@@ -27,7 +27,15 @@ export const DEFAULT_SETTINGS = {
   spotifyClientId: '', // the user's own Spotify developer app Client ID
   lyrics: true,        // karaoke lyrics in the scene for the playing song
   lyricsStyle: 'auto', // 'auto' | 'random' | neon | chalk | scoreboard | banner | reflection | screen | marquee | splitflap | lantern | subtitle | holo
-  timelineAvatar: 'auto' // who walks the song trail: 'auto' (playing artist, else cat) | 'cat' | avatar id from avatars.js
+  timelineAvatar: 'auto', // who walks the song trail: 'auto' (playing artist, else cat) | 'cat' | avatar id from avatars.js
+  tabEcosystem: true,  // open Brave tabs appear as living pixel elements in the scene
+  weatherSync: false,  // sync real-world weather & sunrise/sunset sky lighting via Open-Meteo
+  weatherLat: null,
+  weatherLon: null,
+  weatherCity: '',
+  companion: 'cat',    // legacy single-pet key
+  companions: ['cat'], // roaming pixel pets: array of pet ids from companion.js
+  companionHat: 'auto' // seasonal hat: 'auto' | 'none'
 };
 
 const STORAGE_KEY = 'moodPixelThemeSettings';

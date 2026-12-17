@@ -30,6 +30,8 @@ A Manifest V3 Brave (and Chromium) New Tab & toolbar extension featuring **261 p
   - **Settings Tab** (or press `,`):
     - **Display**: Clock toggle/format/size, Auto-rotate (`Off`, `Every new tab`, `Every minute`, `Every hour`, `Every day`), Rotate pool (`All scenes`, `Animations (101)`, `Places & Worlds (160)`), Scene transitions (`None`, `Smooth crossfade`, `Pixel dissolve`, `Mosaic`, `Iris`, `Retro fade`, `Random`), and Pixel resolution (`Chunky` 162p, `Normal` 216p, `Fine` 288p).
     - **Effects**: Interactive **Click effects** (fireworks, ripples, birds, sparkles), **Night lantern cursor**, **Parallax depth**, **Soft glow on lights**, and **Pixel mouse cursor**.
+    - **Living World**: Toggle **Open tabs in scene**, add/remove up to 6 **Pixel pets**, and toggle **Seasonal hats**.
+    - **Live Sky & Weather**: Sync real-world weather & sunrise/sunset sky lighting via city search or GPS (powered by Open-Meteo, no API key required).
 - **Left Bookmarks Sidebar** (closed by default — press `B` or click the left-edge `›` bar): Quick access to your Brave bookmarks bar.
 - **Toolbar Popup**: Click the extension icon in Brave's toolbar to preview the live pixel animation and switch Mood & Day themes, Places & Worlds, or animation speed from any tab. Changes sync live to your New Tab.
 
@@ -43,8 +45,14 @@ A Manifest V3 Brave (and Chromium) New Tab & toolbar extension featuring **261 p
 - **In-Scene Synced Lyrics**: Fetches time-synced karaoke lyrics from [LRCLIB](https://lrclib.net) (no extra API key required; automatically transliterates Hindi Devanagari lyrics into Hinglish) and renders them directly inside the pixel scene in 11 styles:
   - `Fits the scene` (auto), `Random each scene`, `Neon sign`, `Chalkboard`, `Scoreboard`, `Plane banner`, `On the water`, `Retro TV`, `Bulb marquee`, `Split-flap board`, `Paper lantern`, `Film subtitles`, and `Hologram`.
 - **Interactive Song Trail & 30 Artist Avatars**:
-  - Click anywhere along the bottom song progress trail to seek to that point in the track.
+  - Click or drag along the bottom song progress trail to seek to that point in the track.
   - Choose who walks/dances along the trail: **Auto** (automatically matches the playing artist across **30 custom pixel avatars** with signature outfits and dances, falling back to the **Pixel Cat**), **Pixel Cat**, or search and pick any avatar manually with a live animated spotlight preview.
+
+### 5. Living Tab Ecosystem, Multi-Pet Companions & Live Weather Sync
+- **Living Tab Ecosystem**: Open Brave tabs in your current window automatically populate the scene as living pixel elements tailored to each world—**sailboats** on water, **paper lanterns** indoors/at night, **fireflies & butterflies** in nature, **hovering drones** in cities, **satellites** in space, **balloons** at fairs/stadiums, and **paper planes** by day. Hover to highlight or click any element to view its favicon, title, and domain, and **Go** (switch to tab) or **×** (close tab) directly.
+- **Multi-Pet Interactive Companions**: Add up to **6 pixel pets** from **10 dedicated pets** (`Pixel Cat`, `Shiba Puppy`, `Pixel Bunny`, `Red Fox`, `Panda Cub`, `Duckling`, `Pixel Frog`, `Penguin`, `Baby Dragon`, `Cozy Owl`)—even when Spotify isn't playing.
+  - **Autonomous & Social**: Pets roam the walkway, ride tiny wooden boats on water scenes, nap with `Zzz` bubbles at night or by campfires, chase your cursor, race for treats dropped on click, wear **seasonal hats** (Santa/winter beanie, New Year party hat, spring flower crown, summer sun hat, Halloween witch hat), and trigger **pet-to-pet activities** when they meet (**Chat** with hearts, **Happy Hop**, **Play Tag**, and **Cuddle Nap**).
+- **Live Real-Time Sky & Weather Sync**: Uses [Open-Meteo](https://open-meteo.com) (free, no API key required) via city search or browser GPS to overlay real-world weather (`rain`, `snow`, `lightning`, `fog`, `stars`) and adjust scene brightness/tints for actual local dawn, golden hour, and night.
 
 ---
 
@@ -72,9 +80,10 @@ A Manifest V3 Brave (and Chromium) New Tab & toolbar extension featuring **261 p
 | `Shift + ←` / `Shift + →` | Previous / Next Spotify track (when connected) |
 
 ### Mouse Interactions
-- **Move cursor**: Drives subtle parallax depth across scene layers and illuminates night scenes with a pixel lantern (when enabled in Settings).
-- **Click the canvas**: Triggers scene-specific click effects (sparkles, ripples, fireworks, etc.).
-- **Click the bottom song trail** (while Spotify is playing): Seeks to that position in the current song.
+- **Move cursor**: Drives subtle parallax depth across scene layers, illuminates night scenes with a pixel lantern, highlights living tab entities, and attracts nearby pixel pets.
+- **Click the canvas**: Triggers scene-specific click effects (sparkles, ripples, fireworks, etc.) and drops pixel treats for your pets when clicking the lower half.
+- **Click a tab entity** (lantern, boat, firefly, drone, etc.): Opens a quick card to jump to or close that Brave tab.
+- **Click or drag the bottom song trail** (while Spotify is playing): Scrubs and seeks to that position in the current song.
 
 ---
 
